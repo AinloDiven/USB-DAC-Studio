@@ -50,6 +50,14 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Themes\Strings.en.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\Strings.zh.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="SetupWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -64,6 +72,9 @@
     </Compile>
     <Compile Include="..\Services\DwmHelper.cs">
       <Link>DwmHelper.cs</Link>
+    </Compile>
+    <Compile Include="..\Services\Loc.cs">
+      <Link>Loc.cs</Link>
     </Compile>
     <Compile Include="InstallerEngine.cs" />
   </ItemGroup>

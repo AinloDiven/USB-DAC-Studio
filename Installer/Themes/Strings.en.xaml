@@ -1,0 +1,75 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Window & Welcome -->
+    <sys:String x:Key="I_WindowTitle">USB DAC Studio Setup</sys:String>
+    <sys:String x:Key="I_UninstallTitle">Uninstall USB DAC Studio</sys:String>
+    <sys:String x:Key="I_TipMinimize">Minimize</sys:String>
+    <sys:String x:Key="I_TipClose">Close</sys:String>
+    <sys:String x:Key="I_InstallHeadline">Install USB DAC Studio</sys:String>
+    <sys:String x:Key="I_SubtitleNoDrivers">Modern WinUI 3 USB Hi-Fi DAC control panel &amp; extensible driver framework</sys:String>
+    <sys:String x:Key="I_SubtitleWithDrivers">Includes WinUI 3 control panel, WHCP USB Audio driver, and ASIO support</sys:String>
+    <sys:String x:Key="I_InstallLocation">Install Location</sys:String>
+    <sys:String x:Key="I_BtnBrowse">Browse...</sys:String>
+    <sys:String x:Key="I_BrowseDesc">Select USB DAC Studio install folder</sys:String>
+    <sys:String x:Key="I_ExtraOptions">Options</sys:String>
+    <sys:String x:Key="I_ChkDesktopShortcut">Create desktop shortcut</sys:String>
+    <sys:String x:Key="I_ChkAutoStart">Launch minimized to system tray at startup</sys:String>
+    <sys:String x:Key="I_BtnCancel">Cancel</sys:String>
+    <sys:String x:Key="I_BtnStartInstall">Install</sys:String>
+
+    <!-- Progress -->
+    <sys:String x:Key="I_InstallingTitle">Installing USB DAC Studio...</sys:String>
+    <sys:String x:Key="I_UninstallingTitle">Uninstalling USB DAC Studio...</sys:String>
+    <sys:String x:Key="I_Preparing">Preparing...</sys:String>
+    <sys:String x:Key="I_StepStopApp">Stopping running control panel processes...</sys:String>
+    <sys:String x:Key="I_StepExtract">Extracting application and driver files...</sys:String>
+    <sys:String x:Key="I_StepInstallDrivers">Installing bundled WHCP USB audio driver packages...</sys:String>
+    <sys:String x:Key="I_StepRegisterAsio">Registering ASIO components and control panel...</sys:String>
+    <sys:String x:Key="I_StepShortcuts">Creating shortcuts and uninstall entry...</sys:String>
+    <sys:String x:Key="I_StepDone">Installation complete</sys:String>
+    <sys:String x:Key="I_StepUninstStop">Closing running control panel...</sys:String>
+    <sys:String x:Key="I_StepUninstAsio">Unregistering ASIO components and cleaning registry...</sys:String>
+    <sys:String x:Key="I_StepUninstDrivers">Removing installed USB audio driver packages...</sys:String>
+    <sys:String x:Key="I_StepUninstFiles">Removing shortcuts and application files...</sys:String>
+    <sys:String x:Key="I_StepUninstDone">Uninstall complete</sys:String>
+
+    <!-- Complete & Reboot -->
+    <sys:String x:Key="I_InstallCompleteTitle">Installation Complete</sys:String>
+    <sys:String x:Key="I_InstallCompleteWithDrv">USB DAC Studio, WHCP driver package, and ASIO components are ready.</sys:String>
+    <sys:String x:Key="I_InstallCompleteNoDrv">USB DAC Studio is installed and bound to the ASIO control panel entry.</sys:String>
+    <sys:String x:Key="I_UninstallCompleteTitle">Uninstall Complete</sys:String>
+    <sys:String x:Key="I_UninstallCompleteSummary">USB DAC Studio and its registry entries have been removed.</sys:String>
+    <sys:String x:Key="I_InstallFailedTitle">Installation Failed</sys:String>
+    <sys:String x:Key="I_UninstallFailedTitle">Uninstall Incomplete</sys:String>
+    <sys:String x:Key="I_UnknownError">An unknown error occurred.</sys:String>
+    <sys:String x:Key="I_RebootRequiredTitle">Restart required to finish loading driver</sys:String>
+    <sys:String x:Key="I_RebootRequiredDetail">Windows indicated a restart is required for the USB audio driver and ASIO to take effect.</sys:String>
+    <sys:String x:Key="I_RebootRecommendTitle">Restart recommended for audio driver</sys:String>
+    <sys:String x:Key="I_RebootRecommendDetail">The WHCP audio driver has been deployed. Restart Windows to ensure full driver and ASIO stability.</sys:String>
+    <sys:String x:Key="I_RebootUninstTitle">Restart recommended</sys:String>
+    <sys:String x:Key="I_RebootUninstDetail">Driver packages were removed. Restart Windows to clear residual audio device state.</sys:String>
+    <sys:String x:Key="I_ChkLaunchAfter">Launch USB DAC Studio after closing setup</sys:String>
+    <sys:String x:Key="I_BtnRebootLater">Restart Later</sys:String>
+    <sys:String x:Key="I_BtnFinish">Finish</sys:String>
+    <sys:String x:Key="I_BtnClose">Close</sys:String>
+    <sys:String x:Key="I_BtnRebootNow">Restart Now</sys:String>
+
+    <!-- Uninstall Page -->
+    <sys:String x:Key="I_InstallDirFmt">Install folder: {0}</sys:String>
+    <sys:String x:Key="I_UninstallDesc">This will remove the control panel, Start Menu and desktop shortcuts, and unregister ASIO components.</sys:String>
+    <sys:String x:Key="I_ChkUninstallDrivers">Also remove installed USB audio driver packages from Windows Driver Store</sys:String>
+    <sys:String x:Key="I_BtnConfirmUninstall">Uninstall</sys:String>
+
+    <!-- Reboot Confirmation Dialog -->
+    <sys:String x:Key="I_DialogRebootTitle">Restart your computer now?</sys:String>
+    <sys:String x:Key="I_DialogRebootDesc">Please save any open work before restarting. Clicking "Restart Now" will reboot Windows immediately.</sys:String>
+
+    <!-- Engine Errors & Shortcuts -->
+    <sys:String x:Key="I_ErrMissingPayload">Embedded payload.zip resource is missing from the installer.</sys:String>
+    <sys:String x:Key="I_ErrEmptyDir">Install path cannot be empty.</sys:String>
+    <sys:String x:Key="I_ErrUnsafeDir">Cannot install directly to a drive root or system directory. Please choose a dedicated subfolder.</sys:String>
+    <sys:String x:Key="I_ShortcutDesc">USB DAC Audio Control Panel</sys:String>
+
+</ResourceDictionary>

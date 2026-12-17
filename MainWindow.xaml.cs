@@ -38,6 +38,8 @@ namespace BravoHDModernCPL
         private bool _suppressUiEvents = false;
         private bool _isRealExit = false;
         private bool _isAsioRunning = false;
+        private bool? _lastAppliedDark = null;
+        private Color _lastAppliedAccent = Colors.Transparent;
         private HwndSource _hwndSource;
 
         private readonly Dictionary<int, ToggleButton> _asioBitButtons = new Dictionary<int, ToggleButton>();
@@ -173,9 +175,14 @@ namespace BravoHDModernCPL
         private void ApplySystemTheme()
         {
             bool dark = DwmHelper.IsSystemDarkTheme();
+            var accent = DwmHelper.GetSystemAccentColor(dark);
+            if (_lastAppliedDark.HasValue && _lastAppliedDark.Value == dark && _lastAppliedAccent == accent)
+                return;
+
+            _lastAppliedDark = dark;
+            _lastAppliedAccent = accent;
             bool micaOk = DwmHelper.ApplyWin11Mica(this, dark);
 
-            var accent = DwmHelper.GetSystemAccentColor(dark);
             Color accentHover = dark
                 ? Color.FromRgb((byte)Math.Min(255, accent.R + 24), (byte)Math.Min(255, accent.G + 24), (byte)Math.Min(255, accent.B + 24))
                 : Color.FromRgb((byte)Math.Max(0, accent.R - 18), (byte)Math.Max(0, accent.G - 18), (byte)Math.Max(0, accent.B - 18));
@@ -268,11 +275,11 @@ namespace BravoHDModernCPL
                 PanelAsioEmpty.Visibility = Visibility.Visible;
                 PanelAsioLive.Visibility = Visibility.Collapsed;
 
-                TxtEmptyHint.Text = "请接入 USB 解码器，连接后将自动读取设备参数。";
+                TxtEmptyHint.Text = Loc.Get("S_EmptyDeviceHint");
 
-                NavStatusDevice.Text = "未识别设备";
-                NavStatusSub.Text = "请接入 USB 解码器";
-                NavStatusDot.Fill = (Brush)FindResource("TextTertiaryBrush");
+                NavStatusDevice.Text = Loc.Get("S_NavNoDevice");
+                NavStatusSub.Text = Loc.Get("S_NavConnectHint");
+                NavStatusDot.SetResourceReference(System.Windows.Shapes.Shape.FillProperty, "TextTertiaryBrush");
                 return;
             }
 
@@ -288,10 +295,10 @@ namespace BravoHDModernCPL
                 : "USB Audio";
 
             TxtLiveHardwareMeta.Text = hw != null
-                ? string.Format("硬件 ID: {0}  ·  驱动提供方: {1}  ·  匹配包: {2}",
+                ? Loc.Format("S_HwMetaFmt",
                     string.IsNullOrEmpty(hw.VidPid) ? "--" : hw.VidPid,
                     string.IsNullOrEmpty(hw.DriverProvider) ? "--" : hw.DriverProvider,
-                    string.IsNullOrEmpty(hw.MatchedInfPack) ? "系统/外部驱动" : hw.MatchedInfPack)
+                    string.IsNullOrEmpty(hw.MatchedInfPack) ? Loc.Get("S_DriverPackExternal") : hw.MatchedInfPack)
                 : _selectedDevice.InterfaceName;
 
             // Volume from live hardware
@@ -349,9 +356,7 @@ namespace BravoHDModernCPL
             if (_selectedDevice == null) return;
 
             BadgeFormatLock.Visibility = _isAsioRunning ? Visibility.Visible : Visibility.Collapsed;
-            TxtFormatSubtitle.Text = _isAsioRunning
-                ? "当前处于 ASIO 独占播放，系统默认输出格式已锁定保护"
-                : "系统默认输出的位深与采样率，点击即可切换";
+            TxtFormatSubtitle.Text = Loc.Get(_isAsioRunning ? "S_FormatSubtitleLocked" : "S_FormatSubtitleNormal");
 
             foreach (var kv in _wdmBitButtons)
             {
@@ -385,7 +390,7 @@ namespace BravoHDModernCPL
         {
             if (_selectedDevice == null)
             {
-                UpdateTrayStatus(TrayPlaybackState.Idle, "USB DAC Studio · 未检测设备");
+                UpdateTrayStatus(TrayPlaybackState.Idle, Loc.Get("S_TrayNoDevice"));
                 return;
             }
 
@@ -406,7 +411,7 @@ namespace BravoHDModernCPL
             {
                 bool isHighRes = _selectedDevice.CurrentSampleRate >= 88200;
                 trayState = isHighRes ? TrayPlaybackState.HighResPlaying : TrayPlaybackState.Playing;
-                trayTip = string.Format("USB DAC Studio · 播放中 ({0:0.#} kHz)", _selectedDevice.CurrentSampleRate / 1000.0);
+                trayTip = Loc.Format("S_TrayPlayingFmt", _selectedDevice.CurrentSampleRate / 1000.0);
             }
 
             // When minimized to tray, only update tray icon & skip all UI/volume work
@@ -428,8 +433,8 @@ namespace BravoHDModernCPL
             TxtAsioState.Text = snap.LiveSharedMemoryOpen ? snap.StateDisplayName : "UNLOAD";
             TxtAsioDevName.Text = !string.IsNullOrEmpty(snap.DeviceName) ? snap.DeviceName : "--";
             NavStatusSub.Text = running
-                ? "ASIO: " + snap.FormatBadge + " 运行中"
-                : "已连接 · " + TxtHeroRate.Text;
+                ? Loc.Format("S_NavAsioRunningFmt", snap.FormatBadge)
+                : Loc.Format("S_NavConnectedFmt", TxtHeroRate.Text);
 
             DotAsioState.Fill = running
                 ? (Brush)FindResource("SuccessBrush")
@@ -458,22 +463,22 @@ namespace BravoHDModernCPL
                 TxtAsioLatency.Text = snap.ActiveLatencyMs > 0
                     ? string.Format("{0:0.1} ms", snap.ActiveLatencyMs)
                     : "--";
-                TxtAsioTelemetryLine.Text = string.Format("实时流：2 声道 · {0} · 实际延迟 {1}", TxtAsioStreamSpec.Text, TxtAsioLatency.Text);
+                TxtAsioTelemetryLine.Text = Loc.Format("S_AsioTelemetryLiveFmt", TxtAsioStreamSpec.Text, TxtAsioLatency.Text);
 
                 TxtHeroModeLabel.Text = snap.IsDsdMode ? "ASIO NATIVE DSD" : "ASIO ACTIVE";
                 TxtHeroModeLabel.Foreground = (Brush)FindResource(snap.IsDsdMode ? "DsdGoldBrush" : "SuccessBrush");
                 TxtHeroRate.Text = snap.IsDsdMode ? snap.FormatBadge : rateStr;
                 TxtHeroBits.Text = snap.IsDsdMode
-                    ? "延迟 " + TxtAsioLatency.Text + " · 独占直出"
-                    : string.Format("{0} bit · 延迟 {1}", snap.ActiveBits, TxtAsioLatency.Text);
+                    ? Loc.Format("S_HeroLatencyDsdFmt", TxtAsioLatency.Text)
+                    : Loc.Format("S_HeroLatencyPcmFmt", snap.ActiveBits, TxtAsioLatency.Text);
             }
             else
             {
                 TxtAsioStreamSpec.Text = "--";
                 TxtAsioLatency.Text = "--";
                 TxtAsioTelemetryLine.Text = snap.IsAsioDriverRegistered
-                    ? (active ? string.Format("ASIO 已加载 ({0})，等待音频流开始...", snap.StateDisplayName) : "当前无 ASIO 音频流运行（播放器开启 ASIO 播放后自动刷新）")
-                    : "未检测到已注册的 BRAVO-HD ASIO 组件（可运行 install.cmd 注册）";
+                    ? (active ? Loc.Format("S_AsioTelemetryLoadedFmt", snap.StateDisplayName) : Loc.Get("S_AsioTelemetryIdle"))
+                    : Loc.Get("S_AsioTelemetryUnregistered");
 
                 UpdateHeroWdmDisplay();
             }
@@ -531,12 +536,9 @@ namespace BravoHDModernCPL
             PanelInfPacks.Children.Clear();
             if (_infRegistry.LoadedPacks.Count == 0)
             {
-                PanelInfPacks.Children.Add(new TextBlock
-                {
-                    Text = "未在 drivers 目录找到任何 .inf 驱动包。",
-                    FontSize = 12,
-                    Foreground = (Brush)FindResource("TextSecondaryBrush")
-                });
+                var emptyTb = new TextBlock { Text = Loc.Get("S_NoInfPacks"), FontSize = 12 };
+                emptyTb.SetResourceReference(TextBlock.ForegroundProperty, "TextSecondaryBrush");
+                PanelInfPacks.Children.Add(emptyTb);
             }
             else
             {
@@ -544,13 +546,14 @@ namespace BravoHDModernCPL
                 {
                     var row = new Border
                     {
-                        Background = (Brush)FindResource("CardBackgroundSecondaryBrush"),
-                        BorderBrush = (Brush)FindResource("CardBorderBrush"),
                         BorderThickness = new Thickness(1),
                         CornerRadius = new CornerRadius(6),
                         Padding = new Thickness(12, 8, 12, 8),
                         Margin = new Thickness(0, 0, 0, 6)
                     };
+                    row.SetResourceReference(Border.BackgroundProperty, "CardBackgroundSecondaryBrush");
+                    row.SetResourceReference(Border.BorderBrushProperty, "CardBorderBrush");
+
                     var sp = new StackPanel();
                     sp.Children.Add(new TextBlock
                     {
@@ -558,16 +561,17 @@ namespace BravoHDModernCPL
                         FontSize = 13,
                         FontWeight = FontWeights.SemiBold
                     });
-                    sp.Children.Add(new TextBlock
+                    var metaTb = new TextBlock
                     {
-                        Text = string.Format("服务: {0}  |  支持硬件 ID: {1} 个  |  版本: {2}",
+                        Text = Loc.Format("S_InfPackMetaFmt",
                             pack.ServiceNames.Count > 0 ? string.Join(", ", pack.ServiceNames) : "--",
                             pack.VidPids.Count,
                             string.IsNullOrEmpty(pack.DriverVersion) ? "--" : pack.DriverVersion),
                         FontSize = 11,
-                        Foreground = (Brush)FindResource("TextSecondaryBrush"),
                         Margin = new Thickness(0, 2, 0, 0)
-                    });
+                    };
+                    metaTb.SetResourceReference(TextBlock.ForegroundProperty, "TextSecondaryBrush");
+                    sp.Children.Add(metaTb);
                     row.Child = sp;
                     PanelInfPacks.Children.Add(row);
                 }
@@ -577,12 +581,9 @@ namespace BravoHDModernCPL
             var asioDrivers = BravoAsioService.EnumerateRegisteredAsioDrivers();
             if (asioDrivers.Count == 0)
             {
-                PanelRegisteredAsio.Children.Add(new TextBlock
-                {
-                    Text = "当前系统未注册任何 64 位 ASIO 驱动。",
-                    FontSize = 12,
-                    Foreground = (Brush)FindResource("TextSecondaryBrush")
-                });
+                var emptyAsio = new TextBlock { Text = Loc.Get("S_NoAsioDrivers"), FontSize = 12 };
+                emptyAsio.SetResourceReference(TextBlock.ForegroundProperty, "TextSecondaryBrush");
+                PanelRegisteredAsio.Children.Add(emptyAsio);
             }
             else
             {
@@ -590,28 +591,30 @@ namespace BravoHDModernCPL
                 {
                     var row = new Border
                     {
-                        Background = (Brush)FindResource("CardBackgroundSecondaryBrush"),
-                        BorderBrush = (Brush)FindResource("CardBorderBrush"),
                         BorderThickness = new Thickness(1),
                         CornerRadius = new CornerRadius(6),
                         Padding = new Thickness(12, 8, 12, 8),
                         Margin = new Thickness(0, 0, 0, 6)
                     };
+                    row.SetResourceReference(Border.BackgroundProperty, "CardBackgroundSecondaryBrush");
+                    row.SetResourceReference(Border.BorderBrushProperty, "CardBorderBrush");
+
                     var sp = new StackPanel();
                     sp.Children.Add(new TextBlock
                     {
-                        Text = drv.Name + (drv.Exists ? "（可用）" : "（DLL 缺失）"),
+                        Text = drv.Name + Loc.Get(drv.Exists ? "S_AsioStatusReady" : "S_AsioStatusMissing"),
                         FontSize = 13,
                         FontWeight = FontWeights.SemiBold
                     });
-                    sp.Children.Add(new TextBlock
+                    var pathTb = new TextBlock
                     {
                         Text = string.IsNullOrEmpty(drv.DllPath) ? drv.Clsid : drv.DllPath,
                         FontSize = 11,
-                        Foreground = (Brush)FindResource("TextSecondaryBrush"),
                         TextTrimming = TextTrimming.CharacterEllipsis,
                         Margin = new Thickness(0, 2, 0, 0)
-                    });
+                    };
+                    pathTb.SetResourceReference(TextBlock.ForegroundProperty, "TextSecondaryBrush");
+                    sp.Children.Add(pathTb);
                     row.Child = sp;
                     PanelRegisteredAsio.Children.Add(row);
                 }
@@ -702,15 +705,15 @@ namespace BravoHDModernCPL
             string err;
             if (_audioService.SetDeviceFormat(_selectedDevice.Id, rate, bits, containerBits, out err))
             {
-                TxtFormatFeedback.Text = string.Format("已切换：{0} bit / {1} Hz", bits, rate);
-                TxtFormatFeedback.Foreground = (Brush)FindResource("AccentBrush");
+                TxtFormatFeedback.Text = Loc.Format("S_FormatSwitchedFmt", bits, rate);
+                TxtFormatFeedback.SetResourceReference(TextBlock.ForegroundProperty, "AccentBrush");
                 TxtFormatFeedback.Visibility = Visibility.Visible;
                 RefreshDevices();
             }
             else
             {
-                TxtFormatFeedback.Text = err ?? "格式切换失败";
-                TxtFormatFeedback.Foreground = (Brush)FindResource("DangerBrush");
+                TxtFormatFeedback.Text = err ?? Loc.Get("S_FormatSwitchFailed");
+                TxtFormatFeedback.SetResourceReference(TextBlock.ForegroundProperty, "DangerBrush");
                 TxtFormatFeedback.Visibility = Visibility.Visible;
                 SyncFormatButtonsState();
             }
@@ -840,10 +843,10 @@ namespace BravoHDModernCPL
             };
 
             var menu = new Forms.ContextMenuStrip();
-            menu.Items.Add("打开控制面板", null, (s, e) => ShowAndActivate());
-            menu.Items.Add("重新扫描设备", null, (s, e) => Dispatcher.BeginInvoke(new Action(RefreshDevices)));
+            menu.Items.Add(Loc.Get("S_TrayOpen"), null, (s, e) => ShowAndActivate());
+            menu.Items.Add(Loc.Get("S_TrayRescan"), null, (s, e) => Dispatcher.BeginInvoke(new Action(RefreshDevices)));
             menu.Items.Add(new Forms.ToolStripSeparator());
-            menu.Items.Add("退出", null, (s, e) => ExitApplication());
+            menu.Items.Add(Loc.Get("S_TrayExit"), null, (s, e) => ExitApplication());
 
             _trayIcon.ContextMenuStrip = menu;
             _trayIcon.MouseClick += (s, e) =>

@@ -38,6 +38,8 @@ namespace BravoHDModernCPL
 
             _showEvent = new EventWaitHandle(false, EventResetMode.AutoReset, ShowEventName);
 
+            Services.Loc.Initialize(this, "Themes/Strings.zh.xaml");
+
             bool startMinimized = e.Args.Any(a => a.Equals("--minimized", StringComparison.OrdinalIgnoreCase));
             var mainWin = new MainWindow(startMinimized);
             MainWindow = mainWin;

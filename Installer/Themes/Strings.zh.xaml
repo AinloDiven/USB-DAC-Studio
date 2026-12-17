@@ -1,0 +1,75 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Window & Welcome -->
+    <sys:String x:Key="I_WindowTitle">USB DAC Studio 安装向导</sys:String>
+    <sys:String x:Key="I_UninstallTitle">卸载 USB DAC Studio</sys:String>
+    <sys:String x:Key="I_TipMinimize">最小化</sys:String>
+    <sys:String x:Key="I_TipClose">关闭</sys:String>
+    <sys:String x:Key="I_InstallHeadline">安装 USB DAC Studio</sys:String>
+    <sys:String x:Key="I_SubtitleNoDrivers">现代 WinUI 3 USB Hi-Fi 解码器控制面板与可扩展驱动框架</sys:String>
+    <sys:String x:Key="I_SubtitleWithDrivers">包含 WinUI 3 控制面板、WHCP 合规 USB 音频驱动包及 ASIO 独占支持</sys:String>
+    <sys:String x:Key="I_InstallLocation">安装位置</sys:String>
+    <sys:String x:Key="I_BtnBrowse">浏览...</sys:String>
+    <sys:String x:Key="I_BrowseDesc">选择 USB DAC Studio 安装目录</sys:String>
+    <sys:String x:Key="I_ExtraOptions">附加选项</sys:String>
+    <sys:String x:Key="I_ChkDesktopShortcut">创建桌面快捷方式</sys:String>
+    <sys:String x:Key="I_ChkAutoStart">开机静默启动到系统托盘</sys:String>
+    <sys:String x:Key="I_BtnCancel">取消</sys:String>
+    <sys:String x:Key="I_BtnStartInstall">开始安装</sys:String>
+
+    <!-- Progress -->
+    <sys:String x:Key="I_InstallingTitle">正在安装 USB DAC Studio...</sys:String>
+    <sys:String x:Key="I_UninstallingTitle">正在卸载 USB DAC Studio...</sys:String>
+    <sys:String x:Key="I_Preparing">正在准备安装...</sys:String>
+    <sys:String x:Key="I_StepStopApp">正在停止正在运行的控制面板进程...</sys:String>
+    <sys:String x:Key="I_StepExtract">正在释放程序与驱动文件...</sys:String>
+    <sys:String x:Key="I_StepInstallDrivers">正在安装内置合规 USB 音频驱动包...</sys:String>
+    <sys:String x:Key="I_StepRegisterAsio">正在注册 ASIO 独占组件并绑定控制面板...</sys:String>
+    <sys:String x:Key="I_StepShortcuts">正在创建快捷方式与系统卸载入口...</sys:String>
+    <sys:String x:Key="I_StepDone">安装完成</sys:String>
+    <sys:String x:Key="I_StepUninstStop">正在关闭运行中的控制面板...</sys:String>
+    <sys:String x:Key="I_StepUninstAsio">正在反注册 ASIO 组件与清理注册表...</sys:String>
+    <sys:String x:Key="I_StepUninstDrivers">正在移除已安装的 USB 音频驱动包...</sys:String>
+    <sys:String x:Key="I_StepUninstFiles">正在移除快捷方式与程序文件...</sys:String>
+    <sys:String x:Key="I_StepUninstDone">卸载完成</sys:String>
+
+    <!-- Complete & Reboot -->
+    <sys:String x:Key="I_InstallCompleteTitle">安装已完成</sys:String>
+    <sys:String x:Key="I_InstallCompleteWithDrv">USB DAC Studio、合规驱动包及 ASIO 独占组件均已安装就绪。</sys:String>
+    <sys:String x:Key="I_InstallCompleteNoDrv">USB DAC Studio 已安装就绪，并已绑定 ASIO 控制面板入口。</sys:String>
+    <sys:String x:Key="I_UninstallCompleteTitle">卸载已完成</sys:String>
+    <sys:String x:Key="I_UninstallCompleteSummary">已移除 USB DAC Studio 及相关注册项。</sys:String>
+    <sys:String x:Key="I_InstallFailedTitle">安装失败</sys:String>
+    <sys:String x:Key="I_UninstallFailedTitle">卸载未完成</sys:String>
+    <sys:String x:Key="I_UnknownError">发生未知错误。</sys:String>
+    <sys:String x:Key="I_RebootRequiredTitle">系统需要重启以完成驱动加载</sys:String>
+    <sys:String x:Key="I_RebootRequiredDetail">Windows 驱动安装返回需要重启标记，建议立即重启电脑使 USB 音频驱动与 ASIO 生效。</sys:String>
+    <sys:String x:Key="I_RebootRecommendTitle">建议重启电脑使驱动完全生效</sys:String>
+    <sys:String x:Key="I_RebootRecommendDetail">已完成合规音频驱动部署，重启系统后可确保驱动服务与独占通道稳定工作。</sys:String>
+    <sys:String x:Key="I_RebootUninstTitle">建议重启电脑</sys:String>
+    <sys:String x:Key="I_RebootUninstDetail">驱动已从系统移除，重启后可彻底释放旧音频设备状态。</sys:String>
+    <sys:String x:Key="I_ChkLaunchAfter">关闭向导后立即启动 USB DAC Studio</sys:String>
+    <sys:String x:Key="I_BtnRebootLater">稍后重启</sys:String>
+    <sys:String x:Key="I_BtnFinish">完成</sys:String>
+    <sys:String x:Key="I_BtnClose">关闭</sys:String>
+    <sys:String x:Key="I_BtnRebootNow">立即重启电脑</sys:String>
+
+    <!-- Uninstall Page -->
+    <sys:String x:Key="I_InstallDirFmt">安装目录：{0}</sys:String>
+    <sys:String x:Key="I_UninstallDesc">将移除控制面板、桌面与开始菜单快捷方式，并反注册 ASIO 组件。</sys:String>
+    <sys:String x:Key="I_ChkUninstallDrivers">同时从系统驱动库移除已安装的 USB 音频驱动包</sys:String>
+    <sys:String x:Key="I_BtnConfirmUninstall">确认卸载</sys:String>
+
+    <!-- Reboot Confirmation Dialog -->
+    <sys:String x:Key="I_DialogRebootTitle">确定要立即重启电脑吗？</sys:String>
+    <sys:String x:Key="I_DialogRebootDesc">重启前请先保存其他应用中未保存的工作。点击“立即重启”后系统将马上重新启动。</sys:String>
+
+    <!-- Engine Errors & Shortcuts -->
+    <sys:String x:Key="I_ErrMissingPayload">安装包内缺少嵌入式 payload.zip 资源。</sys:String>
+    <sys:String x:Key="I_ErrEmptyDir">安装路径不能为空。</sys:String>
+    <sys:String x:Key="I_ErrUnsafeDir">不能直接安装到磁盘根目录或系统保留目录，请选择独立子文件夹。</sys:String>
+    <sys:String x:Key="I_ShortcutDesc">USB DAC 音频控制面板</sys:String>
+
+</ResourceDictionary>

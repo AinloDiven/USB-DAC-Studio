@@ -1,0 +1,83 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Window & Navigation -->
+    <sys:String x:Key="S_TipMinimize">最小化</sys:String>
+    <sys:String x:Key="S_TipClose">关闭</sys:String>
+    <sys:String x:Key="S_NavDevice">设备与格式</sys:String>
+    <sys:String x:Key="S_NavAsio">ASIO &amp; DSD</sys:String>
+    <sys:String x:Key="S_NavSettings">驱动包与设置</sys:String>
+    <sys:String x:Key="S_NavNoDevice">未识别设备</sys:String>
+    <sys:String x:Key="S_NavConnectHint">请接入 USB 解码器</sys:String>
+    <sys:String x:Key="S_NavConnectedFmt">已连接 · {0}</sys:String>
+    <sys:String x:Key="S_NavAsioRunningFmt">ASIO: {0} 运行中</sys:String>
+    <sys:String x:Key="S_TipRefresh">重新扫描已接入的硬件设备</sys:String>
+
+    <!-- Page 1: Device & Format -->
+    <sys:String x:Key="S_PageDeviceTitle">设备与格式</sys:String>
+    <sys:String x:Key="S_EmptyDeviceTitle">未检测到音频设备</sys:String>
+    <sys:String x:Key="S_EmptyDeviceHint">请接入 USB 解码器，连接后将自动读取设备参数。</sys:String>
+    <sys:String x:Key="S_BtnRescan">重新扫描设备</sys:String>
+    <sys:String x:Key="S_CurrentDevice">当前设备</sys:String>
+    <sys:String x:Key="S_HwMetaFmt">硬件 ID: {0}  ·  驱动提供方: {1}  ·  匹配包: {2}</sys:String>
+    <sys:String x:Key="S_DriverPackExternal">系统/外部驱动</sys:String>
+
+    <sys:String x:Key="S_HardwareVolume">硬件音量</sys:String>
+    <sys:String x:Key="S_TipMute">静音 / 取消静音</sys:String>
+    <sys:String x:Key="S_VolSafePreset">20% 安全音量</sys:String>
+    <sys:String x:Key="S_BtnWinSound">系统声音面板</sys:String>
+
+    <sys:String x:Key="S_OutputFormat">输出格式</sys:String>
+    <sys:String x:Key="S_FormatSubtitleNormal">系统默认输出的位深与采样率，点击即可切换</sys:String>
+    <sys:String x:Key="S_FormatSubtitleLocked">当前处于 ASIO 独占播放，系统默认输出格式已锁定保护</sys:String>
+    <sys:String x:Key="S_BadgeAsioLocked">ASIO 独占运行中</sys:String>
+    <sys:String x:Key="S_LabelBitDepth">位深（Bit Depth）</sys:String>
+    <sys:String x:Key="S_LabelSampleRate">采样率（Sample Rate）</sys:String>
+    <sys:String x:Key="S_FormatSwitchedFmt">已切换：{0} bit / {1} Hz</sys:String>
+    <sys:String x:Key="S_FormatSwitchFailed">格式切换失败</sys:String>
+    <sys:String x:Key="S_FormatSwitchFailedHrFmt">格式切换失败 (0x{0:X8})，设备可能正处于独占播放状态。</sys:String>
+
+    <sys:String x:Key="S_HeroLatencyDsdFmt">延迟 {0} · 独占直出</sys:String>
+    <sys:String x:Key="S_HeroLatencyPcmFmt">{0} bit · 延迟 {1}</sys:String>
+
+    <!-- Page 2: ASIO & DSD -->
+    <sys:String x:Key="S_EmptyAsioTitle">未检测到 ASIO 设备</sys:String>
+    <sys:String x:Key="S_EmptyAsioHint">接入支持的 USB 解码器后，将自动显示 ASIO 运行状态与参数设置。</sys:String>
+    <sys:String x:Key="S_AsioStatusTitle">ASIO 运行状态</sys:String>
+    <sys:String x:Key="S_AsioActiveDev">活动 ASIO 设备</sys:String>
+    <sys:String x:Key="S_AsioLiveFormat">实时传输规格</sys:String>
+    <sys:String x:Key="S_AsioRealLatency">实际延迟</sys:String>
+    <sys:String x:Key="S_AsioTelemetryLiveFmt">实时流：2 声道 · {0} · 实际延迟 {1}</sys:String>
+    <sys:String x:Key="S_AsioTelemetryLoadedFmt">ASIO 已加载 ({0})，等待音频流开始...</sys:String>
+    <sys:String x:Key="S_AsioTelemetryIdle">当前无 ASIO 音频流运行（播放器开启 ASIO 播放后自动刷新）</sys:String>
+    <sys:String x:Key="S_AsioTelemetryUnregistered">未检测到已注册的 BRAVO-HD ASIO 组件（可运行 install.cmd 注册）</sys:String>
+    <sys:String x:Key="S_AsioParamsTitle">ASIO 参数</sys:String>
+    <sys:String x:Key="S_AsioParamsSubtitle">设置首选位深与缓冲区大小，重新开始播放后生效</sys:String>
+    <sys:String x:Key="S_BtnResetDefault">恢复默认</sys:String>
+    <sys:String x:Key="S_LabelPreferredBits">首选位深（Preferred Bit Depth）</sys:String>
+    <sys:String x:Key="S_LabelBufferSize">缓冲区大小（Buffer Size）</sys:String>
+
+    <!-- Page 3: Drivers & Settings -->
+    <sys:String x:Key="S_PageSettingsTitle">驱动包与设置</sys:String>
+    <sys:String x:Key="S_DriverDirTitle">驱动包目录</sys:String>
+    <sys:String x:Key="S_DriverDirSubtitle">将其他品牌的 .inf 驱动文件夹放入 drivers 目录并运行 install.cmd 即可自动支持</sys:String>
+    <sys:String x:Key="S_BtnOpenDrivers">打开 drivers 目录</sys:String>
+    <sys:String x:Key="S_NoInfPacks">未在 drivers 目录找到任何 .inf 驱动包。</sys:String>
+    <sys:String x:Key="S_InfPackMetaFmt">服务: {0}  |  支持硬件 ID: {1} 个  |  版本: {2}</sys:String>
+    <sys:String x:Key="S_RegisteredAsioTitle">系统已注册的 ASIO 驱动</sys:String>
+    <sys:String x:Key="S_NoAsioDrivers">当前系统未注册任何 64 位 ASIO 驱动。</sys:String>
+    <sys:String x:Key="S_AsioStatusReady">（可用）</sys:String>
+    <sys:String x:Key="S_AsioStatusMissing">（DLL 缺失）</sys:String>
+    <sys:String x:Key="S_AppPrefsTitle">应用偏好</sys:String>
+    <sys:String x:Key="S_ChkAutoStart">开机自动启动（静默最小化到系统托盘）</sys:String>
+    <sys:String x:Key="S_ChkCloseToTray">点击关闭按钮时最小化到托盘（托盘右键可彻底退出）</sys:String>
+
+    <!-- System Tray -->
+    <sys:String x:Key="S_TrayOpen">打开控制面板</sys:String>
+    <sys:String x:Key="S_TrayRescan">重新扫描设备</sys:String>
+    <sys:String x:Key="S_TrayExit">退出</sys:String>
+    <sys:String x:Key="S_TrayNoDevice">USB DAC Studio · 未检测设备</sys:String>
+    <sys:String x:Key="S_TrayPlayingFmt">USB DAC Studio · 播放中 ({0:0.#} kHz)</sys:String>
+
+</ResourceDictionary>

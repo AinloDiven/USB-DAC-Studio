@@ -63,6 +63,14 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Themes\Strings.en.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\Strings.zh.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="MainWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -76,6 +84,7 @@
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Services\DwmHelper.cs" />
+    <Compile Include="Services\Loc.cs" />
     <Compile Include="Services\AppSettingsService.cs" />
     <Compile Include="Services\InfRegistryService.cs" />
     <Compile Include="Services\BravoAsioService.cs" />

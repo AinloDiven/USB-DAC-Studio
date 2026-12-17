@@ -9,6 +9,7 @@ namespace UsbDacStudioSetup
         protected override void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
+            BravoHDModernCPL.Services.Loc.Initialize(this, "Themes/Strings.zh.xaml");
             bool uninstallMode = e.Args.Any(a => a.Equals("--uninstall", StringComparison.OrdinalIgnoreCase));
             var win = new SetupWindow(uninstallMode);
             MainWindow = win;

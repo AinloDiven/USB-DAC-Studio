@@ -62,11 +62,11 @@
 
             <!-- Pure Vector Caption Buttons (Minimize + Close) -->
             <StackPanel Grid.Column="2" Orientation="Horizontal" WindowChrome.IsHitTestVisibleInChrome="True">
-                <Button Style="{StaticResource CaptionButtonStyle}" ToolTip="最小化" Click="BtnMinimize_Click">
+                <Button Style="{StaticResource CaptionButtonStyle}" ToolTip="{DynamicResource S_TipMinimize}" Click="BtnMinimize_Click">
                     <Path Data="M0,5 L10,5" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
                           StrokeThickness="1.1" Width="10" Height="10" SnapsToDevicePixels="True"/>
                 </Button>
-                <Button Style="{StaticResource CloseCaptionButtonStyle}" ToolTip="关闭" Click="BtnClose_Click">
+                <Button Style="{StaticResource CloseCaptionButtonStyle}" ToolTip="{DynamicResource S_TipClose}" Click="BtnClose_Click">
                     <Path Data="M0,0 L9,9 M9,0 L0,9" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
                           StrokeThickness="1.15" Width="9" Height="9"/>
                 </Button>
@@ -92,7 +92,7 @@
                         <StackPanel Orientation="Horizontal">
                             <Path Data="M2,11 A6,6 0 0 1 14,11 M2,10 L2,14 A1.5,1.5 0 0 0 5,14 L5,10 Z M11,10 L11,14 A1.5,1.5 0 0 0 14,14 L14,10 Z"
                                   Stroke="{DynamicResource TextPrimaryBrush}" StrokeThickness="1.3" Width="16" Height="16" Margin="0,0,11,0" VerticalAlignment="Center"/>
-                            <TextBlock Text="设备与格式" VerticalAlignment="Center"/>
+                            <TextBlock Text="{DynamicResource S_NavDevice}" VerticalAlignment="Center"/>
                         </StackPanel>
                     </RadioButton>
 
@@ -100,7 +100,7 @@
                         <StackPanel Orientation="Horizontal">
                             <Path Data="M1,8 L4,8 L6,3 L9,13 L11,8 L15,8"
                                   Stroke="{DynamicResource TextPrimaryBrush}" StrokeThickness="1.35" StrokeLineJoin="Round" Width="16" Height="16" Margin="0,0,11,0" VerticalAlignment="Center"/>
-                            <TextBlock Text="ASIO &amp; DSD" VerticalAlignment="Center"/>
+                            <TextBlock Text="{DynamicResource S_NavAsio}" VerticalAlignment="Center"/>
                         </StackPanel>
                     </RadioButton>
 
@@ -108,7 +108,7 @@
                         <StackPanel Orientation="Horizontal">
                             <Path Data="M8,5 A3,3 0 1 0 8,11 A3,3 0 1 0 8,5 Z M8,1.5 L8,3.2 M8,12.8 L8,14.5 M1.5,8 L3.2,8 M12.8,8 L14.5,8 M3.4,3.4 L4.6,4.6 M11.4,11.4 L12.6,12.6 M12.6,3.4 L11.4,4.6 M4.6,11.4 L3.4,12.6"
                                   Stroke="{DynamicResource TextPrimaryBrush}" StrokeThickness="1.3" Width="16" Height="16" Margin="0,0,11,0" VerticalAlignment="Center"/>
-                            <TextBlock Text="驱动包与设置" VerticalAlignment="Center"/>
+                            <TextBlock Text="{DynamicResource S_NavSettings}" VerticalAlignment="Center"/>
                         </StackPanel>
                     </RadioButton>
                 </StackPanel>
@@ -126,13 +126,13 @@
                         <StackPanel Grid.Column="0" Margin="0,0,6,0" VerticalAlignment="Center">
                             <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
                                 <Ellipse x:Name="NavStatusDot" Width="8" Height="8" Fill="{DynamicResource TextTertiaryBrush}" Margin="0,0,7,0" VerticalAlignment="Center"/>
-                                <TextBlock x:Name="NavStatusDevice" Text="未识别设备" FontSize="12" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                <TextBlock x:Name="NavStatusDevice" Text="{DynamicResource S_NavNoDevice}" FontSize="12" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
                             </StackPanel>
-                            <TextBlock x:Name="NavStatusSub" Text="请接入 USB 解码器" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" TextTrimming="CharacterEllipsis"/>
+                            <TextBlock x:Name="NavStatusSub" Text="{DynamicResource S_NavConnectHint}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" TextTrimming="CharacterEllipsis"/>
                         </StackPanel>
                         <Button Grid.Column="1" Style="{StaticResource FluentButtonStyle}"
                                 Padding="6" MinWidth="0" MinHeight="0" VerticalAlignment="Center"
-                                Click="BtnRefreshAll_Click" ToolTip="重新扫描已接入的硬件设备">
+                                Click="BtnRefreshAll_Click" ToolTip="{DynamicResource S_TipRefresh}">
                             <Path Data="M12,7 A5,5 0 1 1 10.5,3.5 M11,1.5 L11,4.5 L8,4.5"
                                   Stroke="{DynamicResource TextPrimaryBrush}" StrokeThickness="1.25" Width="13" Height="13"/>
                         </Button>
@@ -148,7 +148,7 @@
                     <!-- PAGE 1: DEVICE & FORMAT -->
                     <ScrollViewer x:Name="PageDevice" VerticalScrollBarVisibility="Auto" Padding="22,18,22,18">
                         <StackPanel>
-                            <TextBlock Text="设备与格式" FontSize="22" FontWeight="SemiBold" Margin="0,0,0,14"/>
+                            <TextBlock Text="{DynamicResource S_PageDeviceTitle}" FontSize="22" FontWeight="SemiBold" Margin="0,0,0,14"/>
 
                             <!-- Empty State when NO managed DAC is physically connected -->
                             <Border x:Name="PanelDeviceEmpty" Style="{StaticResource FluentCard}" Padding="28,42" Visibility="Visible">
@@ -159,11 +159,11 @@
                                               Stroke="{DynamicResource TextSecondaryBrush}" StrokeThickness="1.6" Width="24" Height="24"
                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                     </Border>
-                                    <TextBlock Text="未检测到音频设备" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Center"/>
-                                    <TextBlock x:Name="TxtEmptyHint" Text="请接入 USB 解码器，连接后将自动读取设备参数。"
+                                    <TextBlock Text="{DynamicResource S_EmptyDeviceTitle}" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                                    <TextBlock x:Name="TxtEmptyHint" Text="{DynamicResource S_EmptyDeviceHint}"
                                                FontSize="12.5" Foreground="{DynamicResource TextSecondaryBrush}" TextAlignment="Center"
                                                TextWrapping="Wrap" MaxWidth="420" Margin="0,6,0,18"/>
-                                    <Button Style="{StaticResource AccentButtonStyle}" Content="重新扫描设备" HorizontalAlignment="Center"
+                                    <Button Style="{StaticResource AccentButtonStyle}" Content="{DynamicResource S_BtnRescan}" HorizontalAlignment="Center"
                                             Padding="18,8" Click="BtnRefreshAll_Click"/>
                                 </StackPanel>
                             </Border>
@@ -180,7 +180,7 @@
 
                                         <StackPanel Grid.Column="0">
                                             <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
-                                                <TextBlock Text="当前设备" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                                                <TextBlock Text="{DynamicResource S_CurrentDevice}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
                                                 <Border Background="#226CCB5F" CornerRadius="4" Padding="7,2" Margin="10,0,0,0">
                                                     <TextBlock x:Name="TxtLiveDriverBadge" Text="" FontSize="11" Foreground="{DynamicResource SuccessBrush}" FontWeight="SemiBold"/>
                                                 </Border>
@@ -218,7 +218,7 @@
                                                 <ColumnDefinition Width="Auto"/>
                                             </Grid.ColumnDefinitions>
                                             <StackPanel Orientation="Horizontal">
-                                                <TextBlock Text="硬件音量" FontSize="14.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                                <TextBlock Text="{DynamicResource S_HardwareVolume}" FontSize="14.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
                                                 <TextBlock x:Name="TxtVolumeDb" Text="" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"
                                                            Margin="10,0,0,0" VerticalAlignment="Center"/>
                                             </StackPanel>
@@ -232,7 +232,7 @@
                                                 <ColumnDefinition Width="*"/>
                                             </Grid.ColumnDefinitions>
                                             <Button x:Name="BtnMute" Grid.Column="0" Style="{StaticResource FluentButtonStyle}"
-                                                    Width="36" Height="32" Padding="0" Margin="0,0,12,0" Click="BtnMute_Click" ToolTip="静音 / 取消静音">
+                                                    Width="36" Height="32" Padding="0" Margin="0,0,12,0" Click="BtnMute_Click" ToolTip="{DynamicResource S_TipMute}">
                                                 <Path x:Name="PathMuteIcon" Data="M2,6 L5,6 L9,2.5 L9,13.5 L5,10 L2,10 Z M11.5,5.5 A3.5,3.5 0 0 1 11.5,10.5"
                                                       Stroke="{DynamicResource TextPrimaryBrush}" StrokeThickness="1.3" Width="16" Height="16"/>
                                             </Button>
@@ -241,11 +241,11 @@
                                         </Grid>
 
                                         <StackPanel Orientation="Horizontal">
-                                            <Button Style="{StaticResource FluentButtonStyle}" Content="20% 安全音量" Padding="10,5" Margin="0,0,8,0" Click="BtnVolPreset_Click" Tag="20"/>
+                                            <Button Style="{StaticResource FluentButtonStyle}" Content="{DynamicResource S_VolSafePreset}" Padding="10,5" Margin="0,0,8,0" Click="BtnVolPreset_Click" Tag="20"/>
                                             <Button Style="{StaticResource FluentButtonStyle}" Content="50%" Padding="10,5" Margin="0,0,8,0" Click="BtnVolPreset_Click" Tag="50"/>
                                             <Button Style="{StaticResource FluentButtonStyle}" Content="80%" Padding="10,5" Margin="0,0,8,0" Click="BtnVolPreset_Click" Tag="80"/>
                                             <Button Style="{StaticResource FluentButtonStyle}" Content="100%" Padding="10,5" Margin="0,0,8,0" Click="BtnVolPreset_Click" Tag="100"/>
-                                            <Button Style="{StaticResource FluentButtonStyle}" Content="系统声音面板" Padding="10,5" Click="BtnOpenWinSound_Click"/>
+                                            <Button Style="{StaticResource FluentButtonStyle}" Content="{DynamicResource S_BtnWinSound}" Padding="10,5" Click="BtnOpenWinSound_Click"/>
                                         </StackPanel>
                                     </StackPanel>
                                 </Border>
@@ -258,21 +258,21 @@
                                                 <ColumnDefinition Width="*"/>
                                                 <ColumnDefinition Width="Auto"/>
                                             </Grid.ColumnDefinitions>
-                                            <StackPanel Grid.Column="0">
-                                                <TextBlock Text="输出格式" FontSize="14.5" FontWeight="SemiBold"/>
-                                                <TextBlock x:Name="TxtFormatSubtitle" Text="系统默认输出的位深与采样率，点击即可切换"
-                                                           FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,2,0,0"/>
+                                            <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                                                <TextBlock Text="{DynamicResource S_OutputFormat}" FontSize="14.5" FontWeight="SemiBold"/>
+                                                <TextBlock x:Name="TxtFormatSubtitle" Text="{DynamicResource S_FormatSubtitleNormal}"
+                                                           FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,2,0,0"/>
                                             </StackPanel>
                                             <Border x:Name="BadgeFormatLock" Grid.Column="1" Background="#24FCE100" CornerRadius="4"
                                                     Padding="8,3" VerticalAlignment="Center" Visibility="Collapsed">
-                                                <TextBlock Text="ASIO 独占运行中" FontSize="11" Foreground="{DynamicResource WarningBrush}" FontWeight="SemiBold"/>
+                                                <TextBlock Text="{DynamicResource S_BadgeAsioLocked}" FontSize="11" Foreground="{DynamicResource WarningBrush}" FontWeight="SemiBold"/>
                                             </Border>
                                         </Grid>
 
-                                        <TextBlock Text="位深（Bit Depth）" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                                        <TextBlock Text="{DynamicResource S_LabelBitDepth}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
                                         <WrapPanel x:Name="PanelWdmBits" Margin="0,0,0,8"/>
 
-                                        <TextBlock Text="采样率（Sample Rate）" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                                        <TextBlock Text="{DynamicResource S_LabelSampleRate}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
                                         <WrapPanel x:Name="PanelWdmRates"/>
 
                                         <TextBlock x:Name="TxtFormatFeedback" Text="" FontSize="12" Foreground="{DynamicResource AccentBrush}" Margin="0,4,0,0" Visibility="Collapsed"/>
@@ -290,8 +290,8 @@
                             <!-- Empty State when NO managed DAC is connected -->
                             <Border x:Name="PanelAsioEmpty" Style="{StaticResource FluentCard}" Padding="28,42" Visibility="Visible">
                                 <StackPanel HorizontalAlignment="Center">
-                                    <TextBlock Text="未检测到 ASIO 设备" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Center"/>
-                                    <TextBlock Text="接入支持的 USB 解码器后，将自动显示 ASIO 运行状态与参数设置。"
+                                    <TextBlock Text="{DynamicResource S_EmptyAsioTitle}" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="{DynamicResource S_EmptyAsioHint}"
                                                FontSize="12.5" Foreground="{DynamicResource TextSecondaryBrush}" TextAlignment="Center"
                                                TextWrapping="Wrap" MaxWidth="400" Margin="0,6,0,0"/>
                                 </StackPanel>
@@ -307,9 +307,9 @@
                                                 <ColumnDefinition Width="Auto"/>
                                             </Grid.ColumnDefinitions>
                                             <StackPanel Grid.Column="0">
-                                                <TextBlock Text="ASIO 运行状态" FontSize="14.5" FontWeight="SemiBold"/>
+                                                <TextBlock Text="{DynamicResource S_AsioStatusTitle}" FontSize="14.5" FontWeight="SemiBold"/>
                                                 <TextBlock x:Name="TxtAsioTelemetryLine" Text=""
-                                                           FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,3,0,0"/>
+                                                           FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,3,0,0"/>
                                             </StackPanel>
 
                                             <Border Grid.Column="1" Background="{DynamicResource ControlFillBrush}"
@@ -359,15 +359,15 @@
                                                 <ColumnDefinition Width="*"/>
                                             </Grid.ColumnDefinitions>
                                             <StackPanel Grid.Column="0">
-                                                <TextBlock Text="活动 ASIO 设备" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                                <TextBlock Text="{DynamicResource S_AsioActiveDev}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}"/>
                                                 <TextBlock x:Name="TxtAsioDevName" Text="--" FontSize="13.5" FontWeight="SemiBold" Margin="0,2,0,0"/>
                                             </StackPanel>
                                             <StackPanel Grid.Column="1">
-                                                <TextBlock Text="实时传输规格" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                                <TextBlock Text="{DynamicResource S_AsioLiveFormat}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}"/>
                                                 <TextBlock x:Name="TxtAsioStreamSpec" Text="--" FontSize="13.5" FontWeight="SemiBold" Margin="0,2,0,0"/>
                                             </StackPanel>
                                             <StackPanel Grid.Column="2">
-                                                <TextBlock Text="实际延迟" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                                <TextBlock Text="{DynamicResource S_AsioRealLatency}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}"/>
                                                 <TextBlock x:Name="TxtAsioLatency" Text="--" FontSize="13.5" FontWeight="SemiBold" Margin="0,2,0,0"/>
                                             </StackPanel>
                                         </Grid>
@@ -383,19 +383,19 @@
                                                 <ColumnDefinition Width="Auto"/>
                                             </Grid.ColumnDefinitions>
                                             <StackPanel Grid.Column="0" Margin="0,0,14,0">
-                                                <TextBlock Text="ASIO 参数" FontSize="14.5" FontWeight="SemiBold"/>
-                                                <TextBlock Text="设置首选位深与缓冲区大小，重新开始播放后生效"
+                                                <TextBlock Text="{DynamicResource S_AsioParamsTitle}" FontSize="14.5" FontWeight="SemiBold"/>
+                                                <TextBlock Text="{DynamicResource S_AsioParamsSubtitle}"
                                                            FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}"
                                                            TextWrapping="Wrap" Margin="0,2,0,0"/>
                                             </StackPanel>
-                                            <Button Grid.Column="1" Style="{StaticResource FluentButtonStyle}" Content="恢复默认"
+                                            <Button Grid.Column="1" Style="{StaticResource FluentButtonStyle}" Content="{DynamicResource S_BtnResetDefault}"
                                                     Click="BtnAsioReset_Click" VerticalAlignment="Center"/>
                                         </Grid>
 
-                                        <TextBlock Text="首选位深（Preferred Bit Depth）" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                                        <TextBlock Text="{DynamicResource S_LabelPreferredBits}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
                                         <WrapPanel x:Name="PanelAsioBits" Margin="0,0,0,10"/>
 
-                                        <TextBlock Text="缓冲区大小（Buffer Size）" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                                        <TextBlock Text="{DynamicResource S_LabelBufferSize}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
                                         <WrapPanel x:Name="PanelAsioBuffers"/>
                                     </StackPanel>
                                 </Border>
@@ -406,7 +406,7 @@
                     <!-- PAGE 3: DRIVER PACKS & APP PREFERENCES -->
                     <ScrollViewer x:Name="PageSettings" VerticalScrollBarVisibility="Auto" Padding="22,18,22,18" Visibility="Collapsed">
                         <StackPanel>
-                            <TextBlock Text="驱动包与设置" FontSize="22" FontWeight="SemiBold" Margin="0,0,0,14"/>
+                            <TextBlock Text="{DynamicResource S_PageSettingsTitle}" FontSize="22" FontWeight="SemiBold" Margin="0,0,0,14"/>
 
                             <!-- Loaded INF Driver Packs (Extensible for future brands!) -->
                             <Border Style="{StaticResource FluentCard}">
@@ -417,12 +417,12 @@
                                             <ColumnDefinition Width="Auto"/>
                                         </Grid.ColumnDefinitions>
                                         <StackPanel Grid.Column="0" Margin="0,0,14,0">
-                                            <TextBlock Text="驱动包目录" FontSize="14.5" FontWeight="SemiBold"/>
-                                            <TextBlock Text="将其他品牌的 .inf 驱动文件夹放入 drivers 目录并运行 install.cmd 即可自动支持"
+                                            <TextBlock Text="{DynamicResource S_DriverDirTitle}" FontSize="14.5" FontWeight="SemiBold"/>
+                                            <TextBlock Text="{DynamicResource S_DriverDirSubtitle}"
                                                        FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}"
                                                        TextWrapping="Wrap" Margin="0,2,0,0"/>
                                         </StackPanel>
-                                        <Button Grid.Column="1" Style="{StaticResource FluentButtonStyle}" Content="打开 drivers 目录"
+                                        <Button Grid.Column="1" Style="{StaticResource FluentButtonStyle}" Content="{DynamicResource S_BtnOpenDrivers}"
                                                 Click="BtnOpenDriversFolder_Click" VerticalAlignment="Center"/>
                                     </Grid>
                                     <StackPanel x:Name="PanelInfPacks" Margin="0,4,0,0"/>
@@ -432,7 +432,7 @@
                             <!-- Registered ASIO Drivers in System -->
                             <Border Style="{StaticResource FluentCard}">
                                 <StackPanel>
-                                    <TextBlock Text="系统已注册的 ASIO 驱动" FontSize="14.5" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                                    <TextBlock Text="{DynamicResource S_RegisteredAsioTitle}" FontSize="14.5" FontWeight="SemiBold" Margin="0,0,0,8"/>
                                     <StackPanel x:Name="PanelRegisteredAsio"/>
                                 </StackPanel>
                             </Border>
@@ -440,10 +440,10 @@
                             <!-- Minimal App Preferences -->
                             <Border Style="{StaticResource FluentCard}">
                                 <StackPanel>
-                                    <TextBlock Text="应用偏好" FontSize="14.5" FontWeight="SemiBold" Margin="0,0,0,10"/>
-                                    <CheckBox x:Name="ChkAutoStart" Style="{StaticResource WinUI3ToggleSwitch}" Content="开机自动启动（静默最小化到系统托盘）"
+                                    <TextBlock Text="{DynamicResource S_AppPrefsTitle}" FontSize="14.5" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                                    <CheckBox x:Name="ChkAutoStart" Style="{StaticResource WinUI3ToggleSwitch}" Content="{DynamicResource S_ChkAutoStart}"
                                               Margin="0,0,0,10" Checked="ChkAutoStart_Changed" Unchecked="ChkAutoStart_Changed"/>
-                                    <CheckBox x:Name="ChkCloseToTray" Style="{StaticResource WinUI3ToggleSwitch}" Content="点击关闭按钮时最小化到托盘（托盘右键可彻底退出）"
+                                    <CheckBox x:Name="ChkCloseToTray" Style="{StaticResource WinUI3ToggleSwitch}" Content="{DynamicResource S_ChkCloseToTray}"
                                               IsChecked="True" Checked="ChkCloseToTray_Changed" Unchecked="ChkCloseToTray_Changed"/>
                                 </StackPanel>
                             </Border>

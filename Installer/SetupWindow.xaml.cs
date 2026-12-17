@@ -28,9 +28,9 @@ namespace UsbDacStudioSetup
                 if (_uninstallMode)
                 {
                     _uninstallTargetDir = InstallerEngine.GetExistingInstallDir();
-                    TxtTitleBar.Text = "卸载 USB DAC Studio";
-                    Title = "卸载 USB DAC Studio";
-                    TxtUninstallDir.Text = "安装目录：" + _uninstallTargetDir;
+                    TxtTitleBar.Text = Loc.Get("I_UninstallTitle");
+                    Title = Loc.Get("I_UninstallTitle");
+                    TxtUninstallDir.Text = Loc.Format("I_InstallDirFmt", _uninstallTargetDir);
                     ShowPage(PageUninstall);
                 }
                 else
@@ -39,7 +39,7 @@ namespace UsbDacStudioSetup
                     if (!string.IsNullOrEmpty(existing)) TxtInstallDir.Text = existing;
                     if (InstallerEngine.HasBundledDrivers())
                     {
-                        TxtWelcomeSubtitle.Text = "包含 WinUI 3 控制面板、WHCP 合规 USB 音频驱动包及 ASIO 独占支持";
+                        TxtWelcomeSubtitle.Text = Loc.Get("I_SubtitleWithDrivers");
                     }
                     ShowPage(PageWelcome);
                 }
@@ -56,36 +56,43 @@ namespace UsbDacStudioSetup
                 : Color.FromRgb((byte)Math.Max(0, accent.R - 18), (byte)Math.Max(0, accent.G - 18), (byte)Math.Max(0, accent.B - 18));
 
             var res = Application.Current.Resources;
-            res["AccentBrush"] = new SolidColorBrush(accent);
-            res["AccentHoverBrush"] = new SolidColorBrush(accentHover);
-            res["AccentTextBrush"] = new SolidColorBrush(dark ? Color.FromRgb(0x08, 0x14, 0x1E) : Colors.White);
+            SetFrozenBrush(res, "AccentBrush", accent);
+            SetFrozenBrush(res, "AccentHoverBrush", accentHover);
+            SetFrozenBrush(res, "AccentTextBrush", dark ? Color.FromRgb(0x08, 0x14, 0x1E) : Colors.White);
 
             if (dark)
             {
-                res["AppBackgroundBrush"] = new SolidColorBrush(micaOk ? Color.FromArgb(0x01, 0x20, 0x20, 0x20) : Color.FromRgb(0x20, 0x20, 0x20));
-                res["CardBackgroundBrush"] = new SolidColorBrush(Color.FromArgb(0x14, 0xFF, 0xFF, 0xFF));
-                res["CardBorderBrush"] = new SolidColorBrush(Color.FromArgb(0x1C, 0xFF, 0xFF, 0xFF));
-                res["ControlFillBrush"] = new SolidColorBrush(Color.FromArgb(0x14, 0xFF, 0xFF, 0xFF));
-                res["ControlFillHoverBrush"] = new SolidColorBrush(Color.FromArgb(0x22, 0xFF, 0xFF, 0xFF));
-                res["ControlFillPressedBrush"] = new SolidColorBrush(Color.FromArgb(0x0E, 0xFF, 0xFF, 0xFF));
-                res["ControlBorderBrush"] = new SolidColorBrush(Color.FromArgb(0x24, 0xFF, 0xFF, 0xFF));
-                res["PopupBackgroundBrush"] = new SolidColorBrush(Color.FromRgb(0x2C, 0x2C, 0x2C));
-                res["TextPrimaryBrush"] = new SolidColorBrush(Color.FromArgb(0xF5, 0xFF, 0xFF, 0xFF));
-                res["TextSecondaryBrush"] = new SolidColorBrush(Color.FromArgb(0xA8, 0xFF, 0xFF, 0xFF));
+                SetFrozenBrush(res, "AppBackgroundBrush", micaOk ? Color.FromArgb(0x01, 0x20, 0x20, 0x20) : Color.FromRgb(0x20, 0x20, 0x20));
+                SetFrozenBrush(res, "CardBackgroundBrush", Color.FromArgb(0x14, 0xFF, 0xFF, 0xFF));
+                SetFrozenBrush(res, "CardBorderBrush", Color.FromArgb(0x1C, 0xFF, 0xFF, 0xFF));
+                SetFrozenBrush(res, "ControlFillBrush", Color.FromArgb(0x14, 0xFF, 0xFF, 0xFF));
+                SetFrozenBrush(res, "ControlFillHoverBrush", Color.FromArgb(0x22, 0xFF, 0xFF, 0xFF));
+                SetFrozenBrush(res, "ControlFillPressedBrush", Color.FromArgb(0x0E, 0xFF, 0xFF, 0xFF));
+                SetFrozenBrush(res, "ControlBorderBrush", Color.FromArgb(0x24, 0xFF, 0xFF, 0xFF));
+                SetFrozenBrush(res, "PopupBackgroundBrush", Color.FromRgb(0x2C, 0x2C, 0x2C));
+                SetFrozenBrush(res, "TextPrimaryBrush", Color.FromArgb(0xF5, 0xFF, 0xFF, 0xFF));
+                SetFrozenBrush(res, "TextSecondaryBrush", Color.FromArgb(0xA8, 0xFF, 0xFF, 0xFF));
             }
             else
             {
-                res["AppBackgroundBrush"] = new SolidColorBrush(micaOk ? Color.FromArgb(0x01, 0xF3, 0xF3, 0xF3) : Color.FromRgb(0xF3, 0xF3, 0xF3));
-                res["CardBackgroundBrush"] = new SolidColorBrush(Color.FromArgb(0xCC, 0xFF, 0xFF, 0xFF));
-                res["CardBorderBrush"] = new SolidColorBrush(Color.FromArgb(0x18, 0x00, 0x00, 0x00));
-                res["ControlFillBrush"] = new SolidColorBrush(Color.FromArgb(0xB8, 0xFF, 0xFF, 0xFF));
-                res["ControlFillHoverBrush"] = new SolidColorBrush(Color.FromArgb(0xE8, 0xFF, 0xFF, 0xFF));
-                res["ControlFillPressedBrush"] = new SolidColorBrush(Color.FromArgb(0x10, 0x00, 0x00, 0x00));
-                res["ControlBorderBrush"] = new SolidColorBrush(Color.FromArgb(0x20, 0x00, 0x00, 0x00));
-                res["PopupBackgroundBrush"] = new SolidColorBrush(Color.FromRgb(0xFC, 0xFC, 0xFC));
-                res["TextPrimaryBrush"] = new SolidColorBrush(Color.FromRgb(0x1A, 0x1A, 0x1A));
-                res["TextSecondaryBrush"] = new SolidColorBrush(Color.FromRgb(0x5C, 0x5C, 0x5C));
+                SetFrozenBrush(res, "AppBackgroundBrush", micaOk ? Color.FromArgb(0x01, 0xF3, 0xF3, 0xF3) : Color.FromRgb(0xF3, 0xF3, 0xF3));
+                SetFrozenBrush(res, "CardBackgroundBrush", Color.FromArgb(0xCC, 0xFF, 0xFF, 0xFF));
+                SetFrozenBrush(res, "CardBorderBrush", Color.FromArgb(0x18, 0x00, 0x00, 0x00));
+                SetFrozenBrush(res, "ControlFillBrush", Color.FromArgb(0xB8, 0xFF, 0xFF, 0xFF));
+                SetFrozenBrush(res, "ControlFillHoverBrush", Color.FromArgb(0xE8, 0xFF, 0xFF, 0xFF));
+                SetFrozenBrush(res, "ControlFillPressedBrush", Color.FromArgb(0x10, 0x00, 0x00, 0x00));
+                SetFrozenBrush(res, "ControlBorderBrush", Color.FromArgb(0x20, 0x00, 0x00, 0x00));
+                SetFrozenBrush(res, "PopupBackgroundBrush", Color.FromRgb(0xFC, 0xFC, 0xFC));
+                SetFrozenBrush(res, "TextPrimaryBrush", Color.FromRgb(0x1A, 0x1A, 0x1A));
+                SetFrozenBrush(res, "TextSecondaryBrush", Color.FromRgb(0x5C, 0x5C, 0x5C));
             }
+        }
+
+        private static void SetFrozenBrush(ResourceDictionary res, string key, Color color)
+        {
+            var b = new SolidColorBrush(color);
+            b.Freeze();
+            res[key] = b;
         }
 
         private void ShowPage(UIElement target)
@@ -100,7 +107,7 @@ namespace UsbDacStudioSetup
         {
             using (var dlg = new Forms.FolderBrowserDialog())
             {
-                dlg.Description = "选择 USB DAC Studio 安装目录";
+                dlg.Description = Loc.Get("I_BrowseDesc");
                 dlg.SelectedPath = TxtInstallDir.Text;
                 if (dlg.ShowDialog() == Forms.DialogResult.OK && !string.IsNullOrEmpty(dlg.SelectedPath))
                 {
@@ -126,7 +133,7 @@ namespace UsbDacStudioSetup
 
             _isBusy = true;
             BtnCloseCaption.IsEnabled = false;
-            TxtProgressTitle.Text = "正在安装 USB DAC Studio...";
+            TxtProgressTitle.Text = Loc.Get("I_InstallingTitle");
             ProgressBarMain.Value = 0;
             TxtProgressPct.Text = "0%";
             ShowPage(PageProgress);
@@ -151,7 +158,7 @@ namespace UsbDacStudioSetup
             bool removeDrivers = ChkUninstallDrivers.IsChecked == true;
             _isBusy = true;
             BtnCloseCaption.IsEnabled = false;
-            TxtProgressTitle.Text = "正在卸载 USB DAC Studio...";
+            TxtProgressTitle.Text = Loc.Get("I_UninstallingTitle");
             ProgressBarMain.Value = 0;
             TxtProgressPct.Text = "0%";
             ShowPage(PageProgress);
@@ -181,37 +188,35 @@ namespace UsbDacStudioSetup
 
                 if (isUninstall)
                 {
-                    TxtCompleteTitle.Text = "卸载已完成";
-                    TxtCompleteSummary.Text = "已移除 USB DAC Studio 及相关注册项。";
+                    TxtCompleteTitle.Text = Loc.Get("I_UninstallCompleteTitle");
+                    TxtCompleteSummary.Text = Loc.Get("I_UninstallCompleteSummary");
                     ChkLaunchAfter.Visibility = Visibility.Collapsed;
                     CardRebootNotice.Visibility = res.DriverInstalled ? Visibility.Visible : Visibility.Collapsed;
-                    TxtRebootHeadline.Text = "建议重启电脑";
-                    TxtRebootDetail.Text = "驱动已从系统移除，重启后可彻底释放旧音频设备状态。";
+                    TxtRebootHeadline.Text = Loc.Get("I_RebootUninstTitle");
+                    TxtRebootDetail.Text = Loc.Get("I_RebootUninstDetail");
                     BtnRebootNow.Visibility = res.DriverInstalled ? Visibility.Visible : Visibility.Collapsed;
-                    BtnFinishLater.Content = res.DriverInstalled ? "稍后重启" : "完成";
+                    BtnFinishLater.Content = Loc.Get(res.DriverInstalled ? "I_BtnRebootLater" : "I_BtnFinish");
                 }
                 else
                 {
-                    TxtCompleteTitle.Text = "安装已完成";
-                    TxtCompleteSummary.Text = res.DriverInstalled
-                        ? "USB DAC Studio、合规驱动包及 ASIO 独占组件均已安装就绪。"
-                        : "USB DAC Studio 已安装就绪，并已绑定 ASIO 控制面板入口。";
+                    TxtCompleteTitle.Text = Loc.Get("I_InstallCompleteTitle");
+                    TxtCompleteSummary.Text = Loc.Get(res.DriverInstalled ? "I_InstallCompleteWithDrv" : "I_InstallCompleteNoDrv");
                     ChkLaunchAfter.Visibility = Visibility.Visible;
 
                     bool showReboot = res.DriverInstalled || res.RebootRequiredByOs;
                     CardRebootNotice.Visibility = showReboot ? Visibility.Visible : Visibility.Collapsed;
                     BtnRebootNow.Visibility = showReboot ? Visibility.Visible : Visibility.Collapsed;
-                    BtnFinishLater.Content = showReboot ? "稍后手动重启" : "完成";
+                    BtnFinishLater.Content = Loc.Get(showReboot ? "I_BtnRebootLater" : "I_BtnFinish");
 
                     if (res.RebootRequiredByOs)
                     {
-                        TxtRebootHeadline.Text = "系统需要重启以完成驱动加载";
-                        TxtRebootDetail.Text = "Windows 驱动安装返回需要重启标记，建议立即重启电脑使 USB 音频驱动与 ASIO 生效。";
+                        TxtRebootHeadline.Text = Loc.Get("I_RebootRequiredTitle");
+                        TxtRebootDetail.Text = Loc.Get("I_RebootRequiredDetail");
                     }
                     else
                     {
-                        TxtRebootHeadline.Text = "建议重启电脑使驱动完全生效";
-                        TxtRebootDetail.Text = "已完成合规音频驱动部署，重启系统后可确保驱动服务与独占通道稳定工作。";
+                        TxtRebootHeadline.Text = Loc.Get("I_RebootRecommendTitle");
+                        TxtRebootDetail.Text = Loc.Get("I_RebootRecommendDetail");
                     }
                 }
             }
@@ -220,12 +225,12 @@ namespace UsbDacStudioSetup
                 BadgeCompleteIcon.Background = new SolidColorBrush(Color.FromArgb(0x28, 0xFF, 0x6B, 0x6B));
                 PathCompleteIcon.Data = Geometry.Parse("M18,18 L36,36 M36,18 L18,36");
                 PathCompleteIcon.Stroke = (Brush)FindResource("DangerBrush");
-                TxtCompleteTitle.Text = isUninstall ? "卸载未完成" : "安装失败";
-                TxtCompleteSummary.Text = res.ErrorMessage ?? "发生未知错误。";
+                TxtCompleteTitle.Text = Loc.Get(isUninstall ? "I_UninstallFailedTitle" : "I_InstallFailedTitle");
+                TxtCompleteSummary.Text = res.ErrorMessage ?? Loc.Get("I_UnknownError");
                 CardRebootNotice.Visibility = Visibility.Collapsed;
                 ChkLaunchAfter.Visibility = Visibility.Collapsed;
                 BtnRebootNow.Visibility = Visibility.Collapsed;
-                BtnFinishLater.Content = "关闭";
+                BtnFinishLater.Content = Loc.Get("I_BtnClose");
             }
 
             ShowPage(PageComplete);

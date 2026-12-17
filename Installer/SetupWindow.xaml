@@ -1,7 +1,7 @@
 <Window x:Class="UsbDacStudioSetup.SetupWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="USB DAC Studio 安装向导"
+        Title="{DynamicResource I_WindowTitle}"
         Width="540" Height="420"
         WindowStartupLocation="CenterScreen"
         WindowStyle="None"
@@ -55,14 +55,14 @@
                               Stroke="#F0F6FC" StrokeThickness="18" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
                     </Canvas>
                 </Viewbox>
-                <TextBlock x:Name="TxtTitleBar" Text="USB DAC Studio 安装向导" FontWeight="SemiBold" FontSize="12.5" VerticalAlignment="Center"/>
+                <TextBlock x:Name="TxtTitleBar" Text="{DynamicResource I_WindowTitle}" FontWeight="SemiBold" FontSize="12.5" VerticalAlignment="Center"/>
             </StackPanel>
 
             <StackPanel Grid.Column="2" Orientation="Horizontal" WindowChrome.IsHitTestVisibleInChrome="True">
-                <Button Style="{StaticResource CaptionButtonStyle}" ToolTip="最小化" Click="BtnMinimize_Click">
+                <Button Style="{StaticResource CaptionButtonStyle}" ToolTip="{DynamicResource I_TipMinimize}" Click="BtnMinimize_Click">
                     <Path Data="M0,5 L10,5" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.1" Width="10" Height="10"/>
                 </Button>
-                <Button x:Name="BtnCloseCaption" Style="{StaticResource CloseCaptionButtonStyle}" ToolTip="关闭" Click="BtnClose_Click">
+                <Button x:Name="BtnCloseCaption" Style="{StaticResource CloseCaptionButtonStyle}" ToolTip="{DynamicResource I_TipClose}" Click="BtnClose_Click">
                     <Path Data="M0,0 L9,9 M9,0 L0,9" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.15" Width="9" Height="9"/>
                 </Button>
             </StackPanel>
@@ -82,15 +82,15 @@
                 <!-- Header -->
                 <StackPanel Grid.Row="0" Margin="0,2,0,14">
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                        <TextBlock Text="安装 USB DAC Studio" FontSize="22" FontWeight="SemiBold"/>
+                        <TextBlock Text="{DynamicResource I_InstallHeadline}" FontSize="22" FontWeight="SemiBold"/>
                         <Border Background="{DynamicResource ControlFillBrush}" BorderBrush="{DynamicResource ControlBorderBrush}"
                                 BorderThickness="1" CornerRadius="4" Padding="7,2" Margin="10,0,0,0" VerticalAlignment="Center">
-                            <TextBlock Text="v1.0.1" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                            <TextBlock Text="v1.0.2" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}"/>
                         </Border>
                     </StackPanel>
                     <TextBlock x:Name="TxtWelcomeSubtitle"
-                               Text="现代 WinUI 3 USB Hi-Fi 解码器控制面板与可扩展驱动框架"
-                               FontSize="12.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,0"/>
+                               Text="{DynamicResource I_SubtitleNoDrivers}"
+                               FontSize="12.5" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,4,0,0"/>
                 </StackPanel>
 
                 <!-- Options Cards (ScrollViewer prevents clipping at any Windows DPI scale) -->
@@ -98,7 +98,7 @@
                     <StackPanel>
                         <Border Style="{StaticResource FluentCard}" Margin="0,0,0,10">
                             <StackPanel>
-                                <TextBlock Text="安装位置" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                                <TextBlock Text="{DynamicResource I_InstallLocation}" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,8"/>
                                 <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*"/>
@@ -106,16 +106,16 @@
                                     </Grid.ColumnDefinitions>
                                     <TextBox x:Name="TxtInstallDir" Grid.Column="0" Style="{StaticResource FluentTextBoxStyle}"
                                              Text="C:\Program Files\USB DAC Studio" Margin="0,0,8,0"/>
-                                    <Button Grid.Column="1" Style="{StaticResource FluentButtonStyle}" Content="浏览..." Click="BtnBrowse_Click"/>
+                                    <Button Grid.Column="1" Style="{StaticResource FluentButtonStyle}" Content="{DynamicResource I_BtnBrowse}" Click="BtnBrowse_Click"/>
                                 </Grid>
                             </StackPanel>
                         </Border>
 
                         <Border Style="{StaticResource FluentCard}">
                             <StackPanel>
-                                <TextBlock Text="附加选项" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,10"/>
-                                <CheckBox x:Name="ChkDesktopShortcut" Style="{StaticResource WinUI3CheckBox}" Content="创建桌面快捷方式" IsChecked="True" Margin="0,0,0,10"/>
-                                <CheckBox x:Name="ChkAutoStart" Style="{StaticResource WinUI3CheckBox}" Content="开机静默启动到系统托盘" IsChecked="False"/>
+                                <TextBlock Text="{DynamicResource I_ExtraOptions}" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                                <CheckBox x:Name="ChkDesktopShortcut" Style="{StaticResource WinUI3CheckBox}" Content="{DynamicResource I_ChkDesktopShortcut}" IsChecked="True" Margin="0,0,0,10"/>
+                                <CheckBox x:Name="ChkAutoStart" Style="{StaticResource WinUI3CheckBox}" Content="{DynamicResource I_ChkAutoStart}" IsChecked="False"/>
                             </StackPanel>
                         </Border>
                     </StackPanel>
@@ -123,16 +123,16 @@
 
                 <!-- Bottom Action Bar -->
                 <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
-                    <Button Style="{StaticResource FluentButtonStyle}" Content="取消" MinWidth="86" Margin="0,0,8,0" Click="BtnClose_Click"/>
-                    <Button Style="{StaticResource AccentButtonStyle}" Content="开始安装" MinWidth="112" Click="BtnStartInstall_Click"/>
+                    <Button Style="{StaticResource FluentButtonStyle}" Content="{DynamicResource I_BtnCancel}" MinWidth="86" Margin="0,0,8,0" Click="BtnClose_Click"/>
+                    <Button Style="{StaticResource AccentButtonStyle}" Content="{DynamicResource I_BtnStartInstall}" MinWidth="112" Click="BtnStartInstall_Click"/>
                 </StackPanel>
             </Grid>
 
             <!-- PAGE 2: PROGRESS -->
             <Grid x:Name="PageProgress" Visibility="Collapsed">
                 <StackPanel VerticalAlignment="Center" Margin="12,0">
-                    <TextBlock x:Name="TxtProgressTitle" Text="正在安装 USB DAC Studio..." FontSize="20" FontWeight="SemiBold" Margin="0,0,0,6"/>
-                    <TextBlock x:Name="TxtProgressStep" Text="正在准备安装..." FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,18"/>
+                    <TextBlock x:Name="TxtProgressTitle" Text="{DynamicResource I_InstallingTitle}" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                    <TextBlock x:Name="TxtProgressStep" Text="{DynamicResource I_Preparing}" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,18"/>
                     <ProgressBar x:Name="ProgressBarMain" Style="{StaticResource WinUI3ProgressBar}" Minimum="0" Maximum="100" Value="0"/>
                     <TextBlock x:Name="TxtProgressPct" Text="0%" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Right" Margin="0,8,0,0"/>
                 </StackPanel>
@@ -153,7 +153,7 @@
                               StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
                     </Border>
 
-                    <TextBlock x:Name="TxtCompleteTitle" Text="安装已完成" FontSize="22" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                    <TextBlock x:Name="TxtCompleteTitle" Text="{DynamicResource I_InstallCompleteTitle}" FontSize="22" FontWeight="SemiBold" Margin="0,0,0,6"/>
                     <TextBlock x:Name="TxtCompleteSummary" Text="" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,16"/>
 
                     <!-- Reboot Advisory Card -->
@@ -167,20 +167,20 @@
                                 <Path Data="M16,8 L16,17 M16,22 L16,23" Stroke="{DynamicResource WarningBrush}" StrokeThickness="2.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
                             </Border>
                             <StackPanel Grid.Column="1">
-                                <TextBlock x:Name="TxtRebootHeadline" Text="建议立即重启电脑" FontSize="14" FontWeight="SemiBold"/>
-                                <TextBlock x:Name="TxtRebootDetail" Text="音频内核驱动已完成部署，重启 Windows 后可确保驱动服务与 ASIO 通道完全生效。"
+                                <TextBlock x:Name="TxtRebootHeadline" Text="{DynamicResource I_RebootRecommendTitle}" FontSize="14" FontWeight="SemiBold"/>
+                                <TextBlock x:Name="TxtRebootDetail" Text="{DynamicResource I_RebootRecommendDetail}"
                                            FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,3,0,0"/>
                             </StackPanel>
                         </Grid>
                     </Border>
 
-                    <CheckBox x:Name="ChkLaunchAfter" Style="{StaticResource WinUI3CheckBox}" Content="关闭向导后立即启动 USB DAC Studio" IsChecked="True"/>
+                    <CheckBox x:Name="ChkLaunchAfter" Style="{StaticResource WinUI3CheckBox}" Content="{DynamicResource I_ChkLaunchAfter}" IsChecked="True"/>
                 </StackPanel>
 
                 <!-- Action Bar: Reboot Now / Reboot Later -->
                 <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
-                    <Button x:Name="BtnFinishLater" Style="{StaticResource FluentButtonStyle}" Content="稍后重启" MinWidth="104" Margin="0,0,8,0" Click="BtnFinishLater_Click"/>
-                    <Button x:Name="BtnRebootNow" Style="{StaticResource AccentButtonStyle}" Content="立即重启电脑" MinWidth="126" Click="BtnRebootNow_Click"/>
+                    <Button x:Name="BtnFinishLater" Style="{StaticResource FluentButtonStyle}" Content="{DynamicResource I_BtnRebootLater}" MinWidth="104" Margin="0,0,8,0" Click="BtnFinishLater_Click"/>
+                    <Button x:Name="BtnRebootNow" Style="{StaticResource AccentButtonStyle}" Content="{DynamicResource I_BtnRebootNow}" MinWidth="126" Click="BtnRebootNow_Click"/>
                 </StackPanel>
             </Grid>
 
@@ -192,20 +192,20 @@
                 </Grid.RowDefinitions>
 
                 <StackPanel Grid.Row="0" VerticalAlignment="Center">
-                    <TextBlock Text="卸载 USB DAC Studio" FontSize="22" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                    <TextBlock Text="{DynamicResource I_UninstallTitle}" FontSize="22" FontWeight="SemiBold" Margin="0,0,0,6"/>
                     <TextBlock x:Name="TxtUninstallDir" Text="" FontSize="12.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,16"/>
 
                     <Border Style="{StaticResource FluentCard}">
                         <StackPanel>
-                            <TextBlock Text="将移除控制面板、桌面与开始菜单快捷方式，并反注册 ASIO 组件。" FontSize="13" TextWrapping="Wrap" Margin="0,0,0,12"/>
-                            <CheckBox x:Name="ChkUninstallDrivers" Style="{StaticResource WinUI3CheckBox}" Content="同时从系统驱动库移除已安装的 USB 音频驱动包" IsChecked="True"/>
+                            <TextBlock Text="{DynamicResource I_UninstallDesc}" FontSize="13" TextWrapping="Wrap" Margin="0,0,0,12"/>
+                            <CheckBox x:Name="ChkUninstallDrivers" Style="{StaticResource WinUI3CheckBox}" Content="{DynamicResource I_ChkUninstallDrivers}" IsChecked="True"/>
                         </StackPanel>
                     </Border>
                 </StackPanel>
 
                 <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
-                    <Button Style="{StaticResource FluentButtonStyle}" Content="取消" MinWidth="86" Margin="0,0,8,0" Click="BtnClose_Click"/>
-                    <Button Style="{StaticResource AccentButtonStyle}" Content="确认卸载" MinWidth="110" Click="BtnStartUninstall_Click"/>
+                    <Button Style="{StaticResource FluentButtonStyle}" Content="{DynamicResource I_BtnCancel}" MinWidth="86" Margin="0,0,8,0" Click="BtnClose_Click"/>
+                    <Button Style="{StaticResource AccentButtonStyle}" Content="{DynamicResource I_BtnConfirmUninstall}" MinWidth="110" Click="BtnStartUninstall_Click"/>
                 </StackPanel>
             </Grid>
 
@@ -215,12 +215,12 @@
                         BorderBrush="{DynamicResource ControlBorderBrush}" BorderThickness="1"
                         CornerRadius="8" Padding="22,20" VerticalAlignment="Center" HorizontalAlignment="Center">
                     <StackPanel>
-                        <TextBlock Text="确定要立即重启电脑吗？" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,8"/>
-                        <TextBlock Text="重启前请先保存其他应用中未保存的工作。点击“立即重启”后系统将马上重新启动。"
+                        <TextBlock Text="{DynamicResource I_DialogRebootTitle}" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                        <TextBlock Text="{DynamicResource I_DialogRebootDesc}"
                                    FontSize="12.5" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,18"/>
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                            <Button Style="{StaticResource FluentButtonStyle}" Content="取消" MinWidth="82" Margin="0,0,8,0" Click="BtnCancelRebootDialog_Click"/>
-                            <Button Style="{StaticResource AccentButtonStyle}" Content="立即重启" MinWidth="104" Click="BtnConfirmReboot_Click"/>
+                            <Button Style="{StaticResource FluentButtonStyle}" Content="{DynamicResource I_BtnCancel}" MinWidth="82" Margin="0,0,8,0" Click="BtnCancelRebootDialog_Click"/>
+                            <Button Style="{StaticResource AccentButtonStyle}" Content="{DynamicResource I_BtnRebootNow}" MinWidth="104" Click="BtnConfirmReboot_Click"/>
                         </StackPanel>
                     </StackPanel>
                 </Border>

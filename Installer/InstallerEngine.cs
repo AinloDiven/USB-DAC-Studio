@@ -7,6 +7,7 @@ using System.Reflection;
 using System.Text;
 using System.Text.RegularExpressions;
 using Microsoft.Win32;
+using BravoHDModernCPL.Services;
 
 namespace UsbDacStudioSetup
 {
@@ -29,7 +30,7 @@ namespace UsbDacStudioSetup
     public static class InstallerEngine
     {
         public const string AppDisplayName = "USB DAC Studio";
-        public const string AppVersion = "1.0.1";
+        public const string AppVersion = "1.0.2";
         public const string UninstallRegPath = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\USBDACStudio";
         private const string PayloadResourceName = "UsbDacStudioSetup.payload.zip";
 
@@ -83,10 +84,10 @@ namespace UsbDacStudioSetup
                 string dir = NormalizeAndValidateInstallDir(opts.InstallDir);
                 res.InstalledExePath = Path.Combine(dir, "BravoHDACPLUI.exe");
 
-                reportProgress(10, "正在停止正在运行的控制面板进程...");
+                reportProgress(10, Loc.Get("I_StepStopApp"));
                 StopRunningAppProcesses();
 
-                reportProgress(25, "正在释放程序与驱动文件...");
+                reportProgress(25, Loc.Get("I_StepExtract"));
                 Directory.CreateDirectory(dir);
                 ExtractEmbeddedPayload(dir);
 
@@ -98,7 +99,7 @@ namespace UsbDacStudioSetup
                     File.Copy(selfPath, uninstallExe, true);
                 }
 
-                reportProgress(48, "正在安装内置合规 USB 音频驱动包...");
+                reportProgress(48, Loc.Get("I_StepInstallDrivers"));
                 string driversDir = Path.Combine(dir, "drivers");
                 if (Directory.Exists(driversDir) && Directory.GetFiles(driversDir, "*.inf", SearchOption.AllDirectories).Length > 0)
                 {
@@ -108,13 +109,13 @@ namespace UsbDacStudioSetup
                     RunProcess("pnputil.exe", "/scan-devices");
                 }
 
-                reportProgress(78, "正在注册 ASIO 独占组件并绑定控制面板...");
+                reportProgress(78, Loc.Get("I_StepRegisterAsio"));
                 RegisterAsioComponents(dir);
 
-                reportProgress(92, "正在创建快捷方式与系统卸载入口...");
+                reportProgress(92, Loc.Get("I_StepShortcuts"));
                 CreateShortcutsAndRegistry(dir, uninstallExe, opts);
 
-                reportProgress(100, "安装完成");
+                reportProgress(100, Loc.Get("I_StepDone"));
                 res.Success = true;
             }
             catch (Exception ex)
@@ -130,25 +131,25 @@ namespace UsbDacStudioSetup
             var res = new InstallResult();
             try
             {
-                reportProgress(15, "正在关闭运行中的控制面板...");
+                reportProgress(15, Loc.Get("I_StepUninstStop"));
                 StopRunningAppProcesses();
 
-                reportProgress(35, "正在反注册 ASIO 组件与清理注册表...");
+                reportProgress(35, Loc.Get("I_StepUninstAsio"));
                 UnregisterAsioAndRegistry(installDir);
 
                 if (removeDrivers)
                 {
-                    reportProgress(60, "正在移除已安装的 USB 音频驱动包...");
+                    reportProgress(60, Loc.Get("I_StepUninstDrivers"));
                     int removed = RemoveBundledDrivers(installDir);
                     res.DriverInstalled = removed > 0;
                     RunProcess("pnputil.exe", "/scan-devices");
                 }
 
-                reportProgress(85, "正在移除快捷方式与程序文件...");
+                reportProgress(85, Loc.Get("I_StepUninstFiles"));
                 RemoveShortcuts();
                 ScheduleSelfCleanup(installDir);
 
-                reportProgress(100, "卸载完成");
+                reportProgress(100, Loc.Get("I_StepUninstDone"));
                 res.Success = true;
             }
             catch (Exception ex)
@@ -184,7 +185,7 @@ namespace UsbDacStudioSetup
             using (Stream stream = asm.GetManifestResourceStream(PayloadResourceName))
             {
                 if (stream == null)
-                    throw new InvalidOperationException("安装包内缺少嵌入式 payload.zip 资源。");
+                    throw new InvalidOperationException(Loc.Get("I_ErrMissingPayload"));
 
                 using (var archive = new ZipArchive(stream, ZipArchiveMode.Read))
                 {
@@ -205,11 +206,11 @@ namespace UsbDacStudioSetup
         private static string NormalizeAndValidateInstallDir(string rawDir)
         {
             if (string.IsNullOrWhiteSpace(rawDir))
-                throw new InvalidOperationException("安装路径不能为空。");
+                throw new InvalidOperationException(Loc.Get("I_ErrEmptyDir"));
 
             string full = Path.GetFullPath(rawDir.Trim()).TrimEnd('\\');
             if (!IsSafeTargetDirectory(full))
-                throw new InvalidOperationException("不能直接安装到磁盘根目录或系统保留目录，请选择独立子文件夹。");
+                throw new InvalidOperationException(Loc.Get("I_ErrUnsafeDir"));
 
             return full;
         }
@@ -385,13 +386,13 @@ namespace UsbDacStudioSetup
             // Start Menu shortcut
             string startMenuDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonPrograms), AppDisplayName);
             Directory.CreateDirectory(startMenuDir);
-            CreateShortcut(Path.Combine(startMenuDir, AppDisplayName + ".lnk"), mainExe, installDir, "USB DAC 音频控制面板");
+            CreateShortcut(Path.Combine(startMenuDir, AppDisplayName + ".lnk"), mainExe, installDir, Loc.Get("I_ShortcutDesc"));
 
             // Optional Desktop shortcut
             if (opts.CreateDesktopShortcut)
             {
                 string desktopLnk = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), AppDisplayName + ".lnk");
-                CreateShortcut(desktopLnk, mainExe, installDir, "USB DAC 音频控制面板");
+                CreateShortcut(desktopLnk, mainExe, installDir, Loc.Get("I_ShortcutDesc"));
             }
 
             // AutoStart

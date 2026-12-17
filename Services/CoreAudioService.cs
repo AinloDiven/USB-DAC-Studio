@@ -283,7 +283,7 @@ namespace BravoHDModernCPL.Services
                 int hr = policy.SetDeviceFormat(deviceId, pEp, pMix);
                 if (hr != 0)
                 {
-                    error = string.Format("格式切换失败 (0x{0:X8})，设备可能正处于独占播放状态。", hr);
+                    error = Loc.Format("S_FormatSwitchFailedHrFmt", hr);
                     return false;
                 }
                 return true;
