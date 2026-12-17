@@ -57,11 +57,11 @@ jobs:
           generate_release_notes: true
           body: |
             ### Downloads
-            - **USB-DAC-Studio-Setup.exe** — Standalone WinUI 3 installer & uninstaller (recommended)
-            - **BravoHDACPLUI.exe** — Portable executable (x64, .NET Framework 4.8)
+            - **USB-DAC-Studio-Setup.exe** — Standalone WinUI 3 installer & uninstaller (includes WHCP-signed Savitech USB Audio 2.0 driver + 32/64-bit BRAVO-HD ASIO)
+            - **BravoHDACPLUI.exe** — Portable control panel executable (x64, .NET Framework 4.8)
             - **SHA256SUMS.txt** — Checksums
 
-            > **Note**: This open-source release contains only the control panel and installer framework (no third-party proprietary `.sys` drivers or ASIO DLLs). To use vendor-specific drivers, install your DAC manufacturer's WHCP-signed driver or place `.inf` driver packages into `<InstallDir>\drivers\` and run `install.cmd`.
+            > To add support for additional DAC brands, drop any Windows 11 WHCP-compliant `.inf` driver folder into `<InstallDir>\drivers\` and run `install.cmd`.
           files: |
             release/USB-DAC-Studio-Setup.exe
             dist/BravoHDACPLUI.exe

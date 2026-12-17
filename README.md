@@ -34,9 +34,10 @@ Outputs:
 
 > **Note on executable name & window title**: The output binary is named `BravoHDACPLUI.exe` and the window title is `"BRAVO-HD Audio Control Panel"` intentionally so `BravoHDASIOW.dll` (`IASIO::controlPanel()`) can launch and focus this control panel directly from DAWs and music players (e.g. foobar2000, MusicBee).
 
-## Disclaimer
+## Third-Party Components
 
-This repository contains **only** the open-source control panel, installer, and build scripts. Third-party proprietary kernel drivers (`*.sys`, `*.cat`, `*.inf`) and vendor ASIO binaries (`BravoHDASIOW.dll`) are **not** included or redistributed. Obtain signed WHCP drivers from your DAC manufacturer.
+- The application UI, hardware probing engine, installer, and build scripts are licensed under the [MIT License](LICENSE).
+- Pre-packaged WHCP-signed Savitech USB Audio 2.0 driver (`dist/drivers/savitech-whcp/`) and user-mode ASIO components (`dist/asio/`) remain the property of Savitech Corp. and are bundled for convenience with Windows 11 Memory Integrity (HVCI) compatibility.
 
 ## License
 

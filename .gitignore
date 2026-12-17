@@ -7,12 +7,6 @@ release/
 Installer/payload.zip
 dist/BravoHDACPLUI.exe
 
-# Proprietary vendor drivers & ASIO binaries (bring your own)
-dist/drivers/*
-!dist/drivers/README.txt
-dist/asio/*
-!dist/asio/README.txt
-
 # IDE / user files
 .vs/
 *.user

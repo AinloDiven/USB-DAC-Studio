@@ -38,36 +38,6 @@ namespace BravoHDModernCPL.Services
             catch { }
         }
 
-        /// <summary>Returns null to follow system theme, true for forced dark, false for forced light.</summary>
-        public static bool? GetThemeOverride()
-        {
-            try
-            {
-                using (var key = Registry.CurrentUser.OpenSubKey(SettingsRegPath))
-                {
-                    if (key != null)
-                    {
-                        object val = key.GetValue("DarkTheme");
-                        if (val is int) return ((int)val) != 0;
-                    }
-                }
-            }
-            catch { }
-            return null;
-        }
-
-        public static void SetThemeOverride(bool isDark)
-        {
-            try
-            {
-                using (var key = Registry.CurrentUser.CreateSubKey(SettingsRegPath))
-                {
-                    if (key != null) key.SetValue("DarkTheme", isDark ? 1 : 0, RegistryValueKind.DWord);
-                }
-            }
-            catch { }
-        }
-
         public static bool IsAutoStartEnabled()
         {
             try

@@ -1,0 +1,1232 @@
+;Copyright (c) 1998-2000 Microsoft Corporation All rights Reserved
+;
+;Module Name:
+;   ac97smpl.INF
+;
+;Abstract:
+;    INF file for installing AC97 WDM Sample Driver
+;
+;
+; During upgrade from Win98SE or Win ME, the default upgrade behavior won't upgrade the drivers 
+; to Win2k or Windows XP. The sample inf has implemented what's mentioned in 
+; WINDDK\..\src\setup\devupgrd\devupgrd.doc.
+; If your driver would never be installed under Win98SE or Win ME, you don't need this new migrate.dll
+; stuff.
+
+
+
+[Version]
+Signature="$CHICAGO$"
+Class=MEDIA
+ClassGUID={4d36e96c-e325-11ce-bfc1-08002be10318}
+provider=%ProviderName%
+;;The following line is used only when the INF comes with the Windows system
+;;IHV needs to comment out the following line for their OEM redistributed disk.
+;;LayoutFile=layout.inf, layout1.inf, layout2.inf
+DriverVer=12/22/2021,6.00.6001.0
+CatalogFile.NTX86=BvoHdUAC.cat
+CatalogFile.NTAMD64=BvoHdA64.cat
+
+;You must specify which platform is supported by each SourceDisksNames section
+;Valid platform identifiers include .x86, .ia64, .alpha, .axp64
+[SourceDisksNames]
+222=%DiskDescription%,,,
+
+
+;You must also specify which platform is supported by each SourceDisksFiles section
+;Valid platform identifiers include .x86, .ia64, .alpha, .axp64
+[SourceDisksFiles]
+BvoHdUAC.sys=222
+;the entries below are used by the device migration dll, on Win95/98 to Win2K upgrades
+;Migrate.dll=222
+;BvoHdUAC.inf=222
+
+[SourceDisksFiles.x86]
+BvoHdUAC.sys=222,i386
+
+[SourceDisksFiles.amd64]
+BvoHdUAC.sys=222,amd64
+
+
+[Manufacturer]
+%MfgName%=SaviAudio, NTAMD64
+
+;; Excluding drivers from the "Add New Hardware" list.
+[ControlFlags]
+ExcludeFromSelect = *
+
+
+[SaviAudio]
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_9220&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_9226&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_9227&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_9228&MI_01
+
+;; 20140305
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_279D&PID_0008&MI_01
+
+;; 20140411
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_2751&PID_0006&MI_01
+
+;; 20140502
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1240&MI_01
+
+;; 20140704
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_11A8&MI_01
+
+;; 20140711
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_10E4&MI_01
+
+;; 20140723
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1111&MI_01
+
+;; 20140925
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_9123&MI_01
+
+;; 20141003
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1370&MI_01
+
+;; 20141204
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_269F&PID_23E8&MI_01
+
+;; 20141225
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_13A8&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1390&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_13B0&MI_01
+
+;; 20141230
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1341&MI_01
+
+;; 20150116
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_22E1&PID_E321&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_13D8&MI_01
+
+;; 20150123
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_13A0&MI_01
+
+;; 20150211
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1210&MI_01
+
+;; 20150313
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_10D9&MI_01
+
+;; 20150320
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_056E&PID_9004&MI_01
+
+;; 20150408
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1408&MI_01
+
+;; 20150430
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1438&MI_01
+
+;; 20150515
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_9127&MI_01
+
+;; 20150528
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1450&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_13DA&MI_01
+
+;; 20150604
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1468&MI_01
+
+;; 20150617
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_22E1&PID_E351&MI_01
+
+;; 20150702
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_9302&MI_01
+
+;; 20150717
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1488&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1498&MI_01
+
+;; 20150726
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_14A8&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_14AA&MI_01
+
+;; 20150821
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1462&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1463&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_13A3&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_14B0&MI_01
+
+;; 20150828
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1F02&MI_01
+
+;; 20150914
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_14D0&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1358&MI_01
+
+;; 20151009
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1500&MI_01
+;; 20180208
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_17C2&MI_01
+;; 20180208
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1392&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_14E8&MI_01
+
+;; 20151024
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1508&MI_01
+
+;; 20151106
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1528&MI_01
+;;%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1518&MI_01
+
+;; 20151124
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_13E0&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_056E&PID_5F01&MI_01
+
+;; 20151206
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_11D8&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1530&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1550&MI_01
+
+;; 20151218
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1558&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_14C8&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1538&MI_01
+
+;; 20160111
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1532&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1534&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1578&MI_01
+
+;; 20160122
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1480&MI_01
+
+;; 20160202
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_2751&PID_0009&MI_01
+
+;; 20160314
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1580&MI_01
+
+;; 20160722
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_0909&PID_003C&MI_01
+
+;; 20160325
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_157A&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1590&MI_01
+
+;; 20160330
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1598&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_0001&MI_01
+
+;; 20160408
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_15A8&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1028&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_15A0&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_10BA&MI_01
+
+;; 20160420
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_15B8&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1536&MI_01
+
+;; 20160429
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_15C8&MI_01
+
+;; 20160513
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_15D8&MI_01
+
+;; 20160520
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1122&MI_01
+
+;; 20160527
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1049&MI_01
+
+;; 20160601
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1482&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1700&MI_01
+
+;; 20160617
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1600&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1710&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1708&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_15D0&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_14EA&MI_01
+
+;; 20160701
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1730&MI_01
+
+;; 20160711
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_10BC&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1582&MI_01
+
+;; 20160729
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1740&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1748&MI_01
+
+;; 20160805
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_10DB&MI_01
+
+;; 20160826
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1604&MI_01
+
+;; 20160905
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1702&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1768&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_10B0&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1738&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1350&MI_01
+
+
+;; 20160923
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_13E2&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1778&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1780&MI_01
+
+;; 20161007
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_13D2&MI_01
+
+;; 20161014
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_0BB4&PID_03E0&MI_01
+
+;; 20161017
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_155A&MI_01
+
+;; 20161028
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1798&MI_01
+
+;; 20161104
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_17A0&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_13D4&MI_01
+
+;; 20161118
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_17A8&MI_01
+
+;; 20161125
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_0003&MI_01
+
+;; 20161230
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_0909&PID_0040&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1153&MI_01
+
+;; 20170208
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_17B8&MI_01
+
+;; 20170224
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_17C0&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_17C8&MI_01
+
+;; 20170331
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_17F8&MI_01
+
+;; 20170428
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_170A&MI_01
+
+;; 20170505
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_17E0&MI_01
+
+;; 20170601
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1818&MI_01
+
+;; 20170706
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_2C04&PID_347D&MI_01
+
+
+
+;; 20170721
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_1532&PID_0515&MI_01
+
+;; 20170731
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_2EAE&PID_0086&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_2622&PID_0104&MI_01
+
+;; 20170801
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_2B35&PID_C901&MI_01
+
+;; 20170811
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_2B35&PID_C902&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_11DA&MI_01
+
+;; 20170901
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_12D1&PID_3A07&MI_01
+
+;; 20170915
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1464&MI_01
+
+;; 20171006
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1830&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1775&MI_01
+
+;; 20171103
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1840&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1848&MI_01
+
+;; 20171111
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_230A&MI_01
+
+;; 20180322 ;; 20180111
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1552&MI_01
+
+;; 20180208
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1868&MI_01
+
+;; 20180512
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_0499&PID_3174&MI_01
+
+;; 20180517
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1878&MI_01
+
+;; 20180612
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1880&MI_01
+
+;; 20180706
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_230B&MI_01
+
+
+;; 20180713
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_187A&MI_01
+
+;; 20180719
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1828&MI_01
+
+
+;; 20180907
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1890&MI_01
+
+;; 20180914
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_1532&PID_9302&MI_01
+
+;; 20180929
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_9137&MI_01
+
+;; 20181011
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1777&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_13E4&MI_01
+
+;; 20190109
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1772&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_9128&MI_01
+
+;; 20190131
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_9332&MI_01
+
+;; 20190306
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_230C&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_18A8&MI_01
+
+;; 20190315
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1882&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1760&MI_01
+
+
+;;20190621;; 20190419
+;;%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_2AB2&PID_0705&MI_01
+
+;; 20190510
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_18B8&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_18C0&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_18C1&MI_01
+
+;; 20190524
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_18A9&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_0BB4&PID_032C&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1859&MI_01
+
+
+;; 20190621
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_185A&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_18C2&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_18C3&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_0909&PID_004A&MI_01
+
+;; 20190806
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1554&MI_01
+
+;; 20190830
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_18C4&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_18C5&MI_01
+
+;; 20190927
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_18C8&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_18D0&MI_01
+
+;; 20191025
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_223C&PID_0009&MI_01
+
+;; 20191115
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_0746&PID_C004&MI_01
+
+;; 20191129
+;;%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_4102&PID_1223&MI_01
+
+;; 20191223
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_0C3C&PID_0001&MI_01
+
+;; 20200221
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1762&MI_01
+
+;; 20200417
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_0BB4&PID_0339&MI_01
+
+;; 20200619
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_18E7&MI_01
+
+;; 20200827
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_18B4&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1764&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_18F0&MI_01
+
+;; 20201120
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_1686&PID_05F5&MI_01
+
+;; 20210122
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_9224&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_9312&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_9121&MI_01
+
+;; 20210201
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_18E5&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_18E3&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_18E1&MI_01
+
+;; 20210416
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_18B0&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_18B2&MI_01
+
+;; 20210624
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1958&MI_01
+
+;; 20210707
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_187C&MI_01
+
+;; 20210805
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1948&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1352&MI_01
+
+;; 20210825
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_22E1&PID_E207&MI_01
+
+;; 20210927
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_22E1&PID_E206&MI_01
+
+;; 20211013
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_18CA&MI_01
+
+;; 20211110
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_182A&MI_01
+
+;; 20211123
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1969&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_18CB&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_194A&MI_01
+
+;; 20211202
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_196A&MI_01
+
+;; 20211222
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1980&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1988&MI_01
+[SaviAudio.NTAMD64]
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_9220&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_9226&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_9227&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_9228&MI_01
+
+;; 20140305
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_279D&PID_0008&MI_01
+
+;; 20140411
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_2751&PID_0006&MI_01
+
+;; 20140502
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1240&MI_01
+
+;; 20140704
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_11A8&MI_01
+
+;; 20140711
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_10E4&MI_01
+
+;; 20140723
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1111&MI_01
+
+;; 20140925
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_9123&MI_01
+
+;; 20141003
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1370&MI_01
+
+;; 20141204
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_269F&PID_23E8&MI_01
+
+;; 20141225
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_13A8&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1390&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_13B0&MI_01
+
+;; 20141230
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1341&MI_01
+
+;; 20150116
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_22E1&PID_E321&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_13D8&MI_01
+
+;; 20150123
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_13A0&MI_01
+
+;; 20150211
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1210&MI_01
+
+;; 20150313
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_10D9&MI_01
+
+;; 20150320
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_056E&PID_9004&MI_01
+
+;; 20150408
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1408&MI_01
+
+;; 20150430
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1438&MI_01
+
+;; 20150515
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_9127&MI_01
+
+;; 20150528
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1450&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_13DA&MI_01
+
+;; 20150604
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1468&MI_01
+
+;; 20150617
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_22E1&PID_E351&MI_01
+
+;; 20150702
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_9302&MI_01
+
+;; 20150717
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1488&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1498&MI_01
+
+;; 20150726
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_14A8&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_14AA&MI_01
+
+;; 20150821
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1462&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1463&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_13A3&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_14B0&MI_01
+
+;; 20150828
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1F02&MI_01
+
+;; 20150914
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_14D0&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1358&MI_01
+
+;; 20151009
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1500&MI_01
+;; 20180208
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_17C2&MI_01
+;; 20180208
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1392&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_14E8&MI_01
+
+;; 20151024
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1508&MI_01
+
+;; 20151106
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1528&MI_01
+;;%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1518&MI_01
+
+;; 20151124
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_13E0&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_056E&PID_5F01&MI_01
+
+;; 20151206
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_11D8&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1530&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1550&MI_01
+
+;; 20151218
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1558&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_14C8&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1538&MI_01
+
+;; 20160111
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1532&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1534&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1578&MI_01
+
+;; 20160122
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1480&MI_01
+
+;; 20160202
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_2751&PID_0009&MI_01
+
+;; 20160314
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1580&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_0909&PID_003C&MI_01
+
+;; 20160325
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_157A&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1590&MI_01
+
+;; 20160330
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1598&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_0001&MI_01
+
+;; 20160408
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_15A8&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1028&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_15A0&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_10BA&MI_01
+
+;; 20160420
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_15B8&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1536&MI_01
+
+;; 20160429
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_15C8&MI_01
+
+;; 20160513
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_15D8&MI_01
+
+;; 20160520
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1122&MI_01
+
+;; 20160527
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1049&MI_01
+
+;; 20160601
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1482&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1700&MI_01
+
+;; 20160617
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1600&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1710&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1708&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_15D0&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_14EA&MI_01
+
+;; 20160701
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1730&MI_01
+
+;; 20160711
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_10BC&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1582&MI_01
+
+;; 20160729
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1740&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1748&MI_01
+
+;; 20160805
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_10DB&MI_01
+
+;; 20160826
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1604&MI_01
+
+;; 20160905
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1702&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1768&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_10B0&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1738&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1350&MI_01
+
+
+;; 20160923
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_13E2&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1778&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1780&MI_01
+
+;; 20161007
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_13D2&MI_01
+
+;; 20161014
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_0BB4&PID_03E0&MI_01
+
+;; 20161017
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_155A&MI_01
+
+;; 20161028
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1798&MI_01
+
+;; 20161104
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_17A0&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_13D4&MI_01
+
+;; 20161118
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_17A8&MI_01
+
+;; 20161125
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_0003&MI_01
+
+;; 20161230
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_0909&PID_0040&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1153&MI_01
+
+
+;; 20170208
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_17B8&MI_01
+
+;; 20170224
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_17C0&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_17C8&MI_01
+
+;; 20170331
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_17F8&MI_01
+
+;; 20170428
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_170A&MI_01
+
+;; 20170505
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_17E0&MI_01
+
+;; 20170601
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1818&MI_01
+
+;; 20170706
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_2C04&PID_347D&MI_01
+
+
+
+;; 20170721
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_1532&PID_0515&MI_01
+
+;; 20170731
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_2EAE&PID_0086&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_2622&PID_0104&MI_01
+
+;; 20170801
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_2B35&PID_C901&MI_01
+
+;; 20170811
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_2B35&PID_C902&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_11DA&MI_01
+
+;; 20170901
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_12D1&PID_3A07&MI_01
+
+;; 20170915
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1464&MI_01
+
+
+;; 20171006
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1830&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1775&MI_01
+
+;; 20171103
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1840&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1848&MI_01
+
+;; 20171111
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_230A&MI_01
+
+;; 20180322 ;; 20180111
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1552&MI_01
+
+;; 20180208
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1868&MI_01
+
+;; 20180512
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_0499&PID_3174&MI_01
+
+;; 20180517
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1878&MI_01
+
+
+;; 20180612
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1880&MI_01
+
+;; 20180706
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_230B&MI_01
+
+
+;; 20180713
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_187A&MI_01
+
+
+;; 20180719
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1828&MI_01
+
+
+;; 20180907
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1890&MI_01
+
+;; 20180914
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_1532&PID_9302&MI_01
+
+
+;; 20180929
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_9137&MI_01
+
+;; 20181011
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1777&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_13E4&MI_01
+
+;; 20190109
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1772&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_9128&MI_01
+
+;; 20190131
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_9332&MI_01
+
+;; 20190306
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_230C&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_18A8&MI_01
+
+;; 20190315
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1882&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1760&MI_01
+
+
+;;20190621;; 20190419
+;;%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_2AB2&PID_0705&MI_01
+
+;; 20190510
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_18B8&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_18C0&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_18C1&MI_01
+
+;; 20190524
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_18A9&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_0BB4&PID_032C&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1859&MI_01
+
+;; 20190621
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_185A&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_18C2&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_18C3&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_0909&PID_004A&MI_01
+
+;; 20190806
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1554&MI_01
+
+
+;; 20190830
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_18C4&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_18C5&MI_01
+
+;; 20190927
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_18C8&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_18D0&MI_01
+
+;; 20191025
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_223C&PID_0009&MI_01
+
+;; 20191115
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_0746&PID_C004&MI_01
+
+;; 20191129
+;;%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_4102&PID_1223&MI_01
+
+;; 20191223
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_0C3C&PID_0001&MI_01
+
+;; 20200221
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1762&MI_01
+
+;; 20200417
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_0BB4&PID_0339&MI_01
+
+;; 20200619
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_18E7&MI_01
+
+;; 20200827
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_18B4&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1764&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_18F0&MI_01
+
+;; 20201120
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_1686&PID_05F5&MI_01
+
+;; 20210122
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_9224&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_9312&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_9121&MI_01
+
+;; 20210201
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_18E5&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_18E3&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_18E1&MI_01
+
+;; 20210416
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_18B0&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_18B2&MI_01
+
+;; 20210624
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1958&MI_01
+
+;; 20210707
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_187C&MI_01
+
+;; 20210805
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1948&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1352&MI_01
+
+;; 20210825
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_22E1&PID_E207&MI_01
+
+;; 20210927
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_22E1&PID_E206&MI_01
+
+;; 20211013
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_18CA&MI_01
+
+;; 20211110
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_182A&MI_01
+
+;; 20211123
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1969&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_18CB&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_194A&MI_01
+
+;; 20211202
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_196A&MI_01
+
+;; 20211222
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1980&MI_01
+%BvoHdUAC.DeviceDesc%=BvoHdUAC, USB\VID_262A&PID_1988&MI_01
+[DestinationDirs]
+BvoHdUAC.CopyList=10,system32\drivers
+
+
+[BvoHdUAC]
+;;This inf is intended for use by IHV. So, it is going to be used as from OEM distributed disk
+;;This is why AlsoInstall got used instead if Needs & Include
+;;AlsoInstall=KS.Registration(ks.inf), WDMAUDIO.Registration(wdmaudio.inf)
+Include=ks.inf, wdmaudio.inf
+Needs=KS.Registration, WDMAUDIO.Registration
+;;CopyFiles=BvoHdUAC.CopyList, WDMDriver_Files
+CopyFiles=BvoHdUAC.CopyList
+AddReg=BvoHdUAC.AddReg,BvoHdUAC_OEM.AddReg
+;;Exclude driver installation for those PnP ID's.
+;;This PnP ID is an example of a machine where the driver won't work correctly
+;ExcludeId=PCI\VEN_8086&DEV_2415&SUBSYS_536011D4&REV_00
+
+[BvoHdUAC.CopyList]
+BvoHdUAC.sys
+
+
+[SignatureAttributes]
+BvoHdUAC.sys=SignatureAttributes.DRM
+
+[SignatureAttributes.DRM]
+DRMLevel=1300
+
+
+[BvoHdUAC.Interfaces]
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_Wave%,BvoHdUAC.Interface.Wave
+AddInterface=%KSCATEGORY_RENDER%,%KSNAME_Wave%,BvoHdUAC.Interface.Wave
+AddInterface=%KSCATEGORY_CAPTURE%,%KSNAME_Wave%,BvoHdUAC.Interface.Wave
+AddInterface=%KSCATEGORY_AUDIOCONTROL%,%KSNAME_Wave%,BvoHdUAC.Interface.Wave
+
+
+[BvoHdUAC.Interface.Wave]
+AddReg=BvoHdUAC.I.Wave.AddReg
+
+[BvoHdUAC.I.Wave.AddReg]
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%BvoHdUAC.Wave.szPname%
+
+
+[BvoHdUAC.AddReg]
+HKR,,SetupPreferredAudioDevices,3,01,00,00,00
+HKR,,AssociatedFilters,,"wdmaud,redbook"
+HKR,,Driver,,BvoHdUAC.sys
+HKR,,NTMPDriver,,"BvoHdUAC.sys,sbemul.sys"
+
+HKR,Drivers,SubClasses,,"wave,midi,aux"
+
+HKR,Drivers\wave\wdmaud.drv,Driver,,wdmaud.drv
+HKR,Drivers\midi\wdmaud.drv,Driver,,wdmaud.drv
+HKR,Drivers\mixer\wdmaud.drv,Driver,,wdmaud.drv
+
+HKR,Drivers\wave\wdmaud.drv,Description,,%BvoHdUAC.DeviceDesc%
+HKR,Drivers\midi\wdmaud.drv, Description,,%BvoHdUAC.DeviceDesc%
+HKR,Drivers\mixer\wdmaud.drv,Description,,%BvoHdUAC.DeviceDesc%
+
+
+[BvoHdUAC.Services]
+AddService = BvoHdUAC, 0x00000002, BvoHdUAC_Service_Inst
+
+[BvoHdUAC_Service_Inst]
+DisplayName   = %BvoHdUAC.SvcDesc%
+ServiceType   = 1                  ; SERVICE_KERNEL_DRIVER
+StartType     = 3                  ; SERVICE_DEMAND_START
+ErrorControl  = 1                  ; SERVICE_ERROR_NORMAL
+ServiceBinary = %10%\system32\drivers\BvoHdUAC.sys
+
+[BvoHdUAC_NAMES.AddReg]
+;; Nodes
+
+;; Pins
+
+
+[BvoHdUAC_OEM.AddReg]
+;;Default register value at driver startup
+;;Uncomment some one of the lines if you want to overwrite the default setting
+;;The value in these outcommented lines is the driver default. You can change
+;;the register values (and uncomment the line) to overwrite the driver default.
+;;low byte comes first, values are hexadezimal.
+;HKR,Settings,MasterVolume,1,0,0        ;0dB
+;HKR,Settings,HeadphoneVolume,1,0,0     ;0dB
+;HKR,Settings,MonooutVolume,1,0,0       ;0dB
+;HKR,Settings,ToneControls,1,F,F        ;bypass
+;HKR,Settings,BeepVolume,1,0,0          ;0dB
+;HKR,Settings,PhoneVolume,1,8,80        ;muted
+;HKR,Settings,MicVolume,1,8,80          ;muted
+;HKR,Settings,LineInVolume,1,8,8        ;0dB
+;HKR,Settings,CDVolume,1,8,8            ;0dB
+;HKR,Settings,VideoVolume,1,8,8         ;0dB
+;HKR,Settings,AUXVolume,1,8,8           ;0dB
+;HKR,Settings,WaveOutVolume,1,8,8       ;0dB. This register is never touched by the system.
+;HKR,Settings,RecordSelect,1,4,4        ;select LiniIn
+;HKR,Settings,RecordGain,1,0,0          ;0dB
+;HKR,Settings,RecordGainMic,1,0,0       ;0dB
+;HKR,Settings,GeneralPurpose,1,0,0      ;pre 3D, 3D off, loudness off, mono=mix, mic1
+;HKR,Settings,3DControl,1,0,0           ;0%
+;HKR,Settings,PowerDown,1,0,0           ;no power down
+;HKR,Settings,ExtAudioCtrl,1,01,40      ;VRA, DACs on, MicIn off
+;HKR,Settings,CenterLFEVolume,1,0,0     ;0dB
+;HKR,Settings,SurroundVolume,1,0,0              ;0dB
+
+;;Configuration
+;;You can disable some of the input lines by outcommenting some of the lines
+;;below. This could be necessary if you have a AC97 codec on board that for
+;;example supports Video input, but you dont have the Video input accessable
+;;for the user (no plug in).
+;HKR,Settings,DisablePCBeep,1,1
+;HKR,Settings,DisablePhone,1,1
+;HKR,Settings,DisableMic2,1,1
+;HKR,Settings,DisableVideo,1,1
+;HKR,Settings,DisableAUX,1,1
+;HKR,Settings,DisableHeadphone,1,1
+;HKR,Settings,DisableMonoOut,1,1
+;HKR,Settings,DisableMicIn,1,1
+;HKR,Settings,DisableMic,1,1            ;disables all MIC lines, including MIC record.
+;HKR,Settings,DisableLineIn,1,1
+;HKR,Settings,DisableCD,1,1
+;HKR,Settings,DisableSurround,1,1
+;HKR,Settings,DisableCenterLFE,1,1       ;6ch playback is not supported.
+;;HKR,Settings,ChannelConfig,1,3,0,0,0   ;ChannelConfig set to stereo speakers.
+;;HKR,Settings,DacVol_0,0x10001,0xFFFA0000,0xFFFA0000
+;;HKR,Settings,DacVol_1,0x10001,0xFFFA0000,0xFFFA0000
+HKR,Settings,DacVol_0,0x10001,0x00000000,0x00000000
+HKR,Settings,DacVol_1,0x10001,0x00000000,0x00000000
+HKR,Settings,DacVol_2,0x10001,0x00000000,0x00000000
+HKR,Settings,DacVol_3,0x10001,0x00000000,0x00000000
+HKR,Settings,DacVol_4,0x10001,0x00000000,0x00000000
+HKR,Settings,DacVol_5,0x10001,0x00000000,0x00000000
+HKR,Settings,DacVol_6,0x10001,0x00000000,0x00000000
+HKR,Settings,DacVol_7,0x10001,0x00000000,0x00000000
+
+;;================= Windows NT ====================
+[BvoHdUAC.NTX86]
+Include=ks.inf,wdmaudio.inf
+Needs=KS.Registration,WDMAUDIO.Registration
+CopyFiles=BvoHdUAC.CopyList
+;;AddReg=BvoHdUAC.AddReg,BvoHdUAC_NAMES.AddReg,BvoHdUAC_OEM.AddReg
+AddReg=BvoHdUAC.AddReg,BvoHdUAC_OEM.AddReg
+;;Exclude driver installation for those PnP IDs.
+;;This PnP ID is an example of a machine where the driver wont work correctly
+;;ExcludeId=PCI\VEN_8086&DEV_2415&SUBSYS_536011D4&REV_00
+
+[BvoHdUAC.NTX86.Interfaces]
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_Wave%,BvoHdUAC.Interface.Wave
+AddInterface=%KSCATEGORY_RENDER%,%KSNAME_Wave%,BvoHdUAC.Interface.Wave
+AddInterface=%KSCATEGORY_CAPTURE%,%KSNAME_Wave%,BvoHdUAC.Interface.Wave
+AddInterface=%KSCATEGORY_AUDIOCONTROL%,%KSNAME_Wave%,BvoHdUAC.Interface.Wave
+
+[BvoHdUAC.NTX86.Services]
+AddService = BvoHdUAC, 0x00000002, BvoHdUAC_Service_Inst
+
+
+[BvoHdUAC.NTAMD64]
+;;This inf is intended for use by IHV. So, it's going to be used as from OEM distributed disk
+;;This is why AlsoInstall got used instead if Needs & Include
+;;AlsoInstall=KS.Registration(ks.inf), WDMAUDIO.Registration(wdmaudio.inf)
+Include=ks.inf, wdmaudio.inf
+Needs=KS.Registration, WDMAUDIO.Registration
+CopyFiles=BvoHdUAC.CopyList
+;;AddReg=BvoHdUAC.AddReg,BvoHdUAC_NAMES.AddReg,BvoHdUAC_OEM.AddReg
+AddReg=BvoHdUAC.AddReg,BvoHdUAC_OEM.AddReg
+;;KnownRegEntries=AC97.KnownRegEntries
+;;Exclude driver installation for those PnP IDs.
+;;This PnP ID is an example of a machine where the driver wont work correctly
+;;ExcludeId=PCI\VEN_8086&DEV_2415&SUBSYS_536011D4&REV_00
+
+[BvoHdUAC.NTAMD64.Interfaces]
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_Wave%,BvoHdUAC.Interface.Wave
+AddInterface=%KSCATEGORY_RENDER%,%KSNAME_Wave%,BvoHdUAC.Interface.Wave
+AddInterface=%KSCATEGORY_CAPTURE%,%KSNAME_Wave%,BvoHdUAC.Interface.Wave
+AddInterface=%KSCATEGORY_AUDIOCONTROL%,%KSNAME_Wave%,BvoHdUAC.Interface.Wave
+
+[BvoHdUAC.NTAMD64.Services]
+AddService = BvoHdUAC, 0x00000002, BvoHdUAC_Service_Inst
+
+
+[Strings]
+ProviderName="SaviAudio"
+MfgName="SaviAudio"
+DiskDescription="Bravo-HD USB Audio Driver Disk "
+BvoHdUAC.DeviceDesc="Bravo-HD USB Audio Device"
+
+BvoHdUAC.Wave.szPname="Bravo-HD USB Audio Sound"
+;;AC97SMPL.Topology.szPname="AC'97 Mixer"
+
+MediaCategories="SYSTEM\CurrentControlSet\Control\MediaCategories"
+
+Proxy.CLSID="{17CCA71B-ECD7-11D0-B908-00A0C9223196}"
+KSCATEGORY_AUDIO="{6994AD04-93EF-11D0-A3CC-00A0C9223196}"
+KSCATEGORY_RENDER="{65E8773E-8F56-11D0-A3B9-00A0C9223196}"
+KSCATEGORY_CAPTURE="{65E8773D-8F56-11D0-A3B9-00A0C9223196}"
+KSCATEGORY_AUDIOCONTROL="{6128FA4F-8B22-403a-9066-01223DC3A99B}"
+KSNAME_Wave="GLOBAL"
+
+KSNODETYPE_ANY = "{00000000-0000-0000-0000-000000000000}"
+PKEY_AudioEndpoint_Association = "{1DA5D803-D492-4EDD-8C23-E0C0FFEE7F0E},2"
+PKEY_AudioEngine_OEMFormat = "{E4870E26-3CC5-4CD2-BA46-CA0A9A70ED04},3"
+PKEY_AudioEndpoint_Supports_EventDriven_Mode = "{1DA5D803-D492-4EDD-8C23-E0C0FFEE7F0E},7"
+
+BvoHdUAC.SvcDesc = "Service for Bravo-HD USB Audio (WDM)"
+
+;; Nodes (non-localizeable)
+
+;; Pins
+
+;; Nodes (localizeable)
+
+;; Pins
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

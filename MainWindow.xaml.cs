@@ -16,7 +16,9 @@ namespace BravoHDModernCPL
 {
     public partial class MainWindow : Window
     {
+        private const int WM_SETTINGCHANGE = 0x001A;
         private const int WM_DEVICECHANGE = 0x0219;
+        private const int WM_DWMCOLORIZATIONCOLORCHANGED = 0x0320;
         private const int DBT_DEVNODES_CHANGED = 0x0007;
 
         private readonly string _appBaseDir = AppDomain.CurrentDomain.BaseDirectory;
@@ -33,7 +35,6 @@ namespace BravoHDModernCPL
         private List<AudioDeviceInfo> _devices = new List<AudioDeviceInfo>();
         private AudioDeviceInfo _selectedDevice;
 
-        private bool _isDarkTheme = true;
         private bool _suppressUiEvents = false;
         private bool _isRealExit = false;
         private bool _isAsioRunning = false;
@@ -48,8 +49,6 @@ namespace BravoHDModernCPL
         private static readonly int[] AsioBufferOptions = { 3, 5, 7, 10, 15, 20, 30, 50, 100 };
         private static readonly Geometry GeoVolOn = CreateFrozenGeo("M2,6 L5,6 L9,2.5 L9,13.5 L5,10 L2,10 Z M11.5,5.5 A3.5,3.5 0 0 1 11.5,10.5");
         private static readonly Geometry GeoVolMute = CreateFrozenGeo("M2,6 L5,6 L9,2.5 L9,13.5 L5,10 L2,10 Z M11,5.5 L15,9.5 M15,5.5 L11,9.5");
-        private static readonly Geometry GeoThemeDark = CreateFrozenGeo("M10,2 A6,6 0 1 0 13,11 A4.8,4.8 0 0 1 10,2 Z");
-        private static readonly Geometry GeoThemeLight = CreateFrozenGeo("M7,4 A3,3 0 1 0 7,10 A3,3 0 1 0 7,4 Z M7,1 L7,2.5 M7,11.5 L7,13 M1,7 L2.5,7 M11.5,7 L13,7");
 
         private static Geometry CreateFrozenGeo(string data)
         {
@@ -62,8 +61,6 @@ namespace BravoHDModernCPL
         {
             InitializeComponent();
             _infRegistry = new InfRegistryService(_appBaseDir);
-            bool? savedTheme = AppSettingsService.GetThemeOverride();
-            _isDarkTheme = savedTheme.HasValue ? savedTheme.Value : DwmHelper.IsSystemDarkTheme();
 
             BuildAsioPillButtons();
             SetupTrayIcon();
@@ -71,7 +68,7 @@ namespace BravoHDModernCPL
             SourceInitialized += MainWindow_SourceInitialized;
             Loaded += (s, e) =>
             {
-                ApplyTheme(_isDarkTheme);
+                ApplySystemTheme();
                 ChkAutoStart.IsChecked = AppSettingsService.IsAutoStartEnabled();
                 ChkCloseToTray.IsChecked = AppSettingsService.GetCloseToTray();
                 RenderInfPacksAndAsioList();
@@ -111,7 +108,7 @@ namespace BravoHDModernCPL
 
         private void MainWindow_SourceInitialized(object sender, EventArgs e)
         {
-            ApplyTheme(_isDarkTheme);
+            ApplySystemTheme();
             EnsureWndProcHook();
         }
 
@@ -133,6 +130,11 @@ namespace BravoHDModernCPL
                 // Auto-detect USB DAC plug/unplug immediately
                 _usbDebounceTimer.Stop();
                 _usbDebounceTimer.Start();
+            }
+            else if (msg == WM_SETTINGCHANGE || msg == WM_DWMCOLORIZATIONCOLORCHANGED)
+            {
+                // Follow Windows dark/light mode and accent color live
+                Dispatcher.BeginInvoke(new Action(ApplySystemTheme));
             }
             return IntPtr.Zero;
         }
@@ -168,9 +170,9 @@ namespace BravoHDModernCPL
             }
         }
 
-        private void ApplyTheme(bool dark)
+        private void ApplySystemTheme()
         {
-            _isDarkTheme = dark;
+            bool dark = DwmHelper.IsSystemDarkTheme();
             bool micaOk = DwmHelper.ApplyWin11Mica(this, dark);
 
             var accent = DwmHelper.GetSystemAccentColor(dark);
@@ -198,8 +200,6 @@ namespace BravoHDModernCPL
                 SetFrozenBrush(res, "TextTertiaryBrush", Color.FromArgb(0x72, 0xFF, 0xFF, 0xFF));
                 SetFrozenBrush(res, "NavSelectedBgBrush", Color.FromArgb(0x18, 0xFF, 0xFF, 0xFF));
                 SetFrozenBrush(res, "PopupBackgroundBrush", Color.FromRgb(0x2C, 0x2C, 0x2C));
-                PathThemeIcon.Data = GeoThemeDark;
-                TxtThemeLabel.Text = "深色";
             }
             else
             {
@@ -216,8 +216,6 @@ namespace BravoHDModernCPL
                 SetFrozenBrush(res, "TextTertiaryBrush", Color.FromRgb(0x88, 0x88, 0x88));
                 SetFrozenBrush(res, "NavSelectedBgBrush", Color.FromArgb(0x12, 0x00, 0x00, 0x00));
                 SetFrozenBrush(res, "PopupBackgroundBrush", Color.FromRgb(0xFC, 0xFC, 0xFC));
-                PathThemeIcon.Data = GeoThemeLight;
-                TxtThemeLabel.Text = "浅色";
             }
         }
 
@@ -270,10 +268,7 @@ namespace BravoHDModernCPL
                 PanelAsioEmpty.Visibility = Visibility.Visible;
                 PanelAsioLive.Visibility = Visibility.Collapsed;
 
-                int packCount = _infRegistry.LoadedPacks.Count;
-                TxtEmptyHint.Text = packCount > 0
-                    ? "请接入 USB 解码器，连接后将自动读取设备参数。"
-                    : "drivers 目录下未找到驱动包，请放入对应 .inf 驱动后重新扫描。";
+                TxtEmptyHint.Text = "请接入 USB 解码器，连接后将自动读取设备参数。";
 
                 NavStatusDevice.Text = "未识别设备";
                 NavStatusSub.Text = "请接入 USB 解码器";
@@ -296,7 +291,7 @@ namespace BravoHDModernCPL
                 ? string.Format("硬件 ID: {0}  ·  驱动提供方: {1}  ·  匹配包: {2}",
                     string.IsNullOrEmpty(hw.VidPid) ? "--" : hw.VidPid,
                     string.IsNullOrEmpty(hw.DriverProvider) ? "--" : hw.DriverProvider,
-                    string.IsNullOrEmpty(hw.MatchedInfPack) ? "--" : hw.MatchedInfPack)
+                    string.IsNullOrEmpty(hw.MatchedInfPack) ? "系统/外部驱动" : hw.MatchedInfPack)
                 : _selectedDevice.InterfaceName;
 
             // Volume from live hardware
@@ -788,10 +783,19 @@ namespace BravoHDModernCPL
         private void BtnOpenDriversFolder_Click(object sender, RoutedEventArgs e)
         {
             string dir = Path.Combine(_appBaseDir, "drivers");
+            if (!Directory.Exists(dir))
+            {
+                try { Directory.CreateDirectory(dir); } catch { }
+            }
+            string target = Directory.Exists(dir) ? dir : _appBaseDir;
             try
             {
-                Directory.CreateDirectory(dir);
-                Process.Start("explorer.exe", dir);
+                Process.Start(new ProcessStartInfo
+                {
+                    FileName = "explorer.exe",
+                    Arguments = "\"" + target.TrimEnd('\\') + "\"",
+                    UseShellExecute = false
+                });
             }
             catch { }
         }
@@ -808,12 +812,6 @@ namespace BravoHDModernCPL
         {
             if (!IsLoaded) return;
             AppSettingsService.SetCloseToTray(ChkCloseToTray.IsChecked == true);
-        }
-
-        private void BtnThemeToggle_Click(object sender, RoutedEventArgs e)
-        {
-            ApplyTheme(!_isDarkTheme);
-            AppSettingsService.SetThemeOverride(_isDarkTheme);
         }
 
         private void BtnRefreshAll_Click(object sender, RoutedEventArgs e)

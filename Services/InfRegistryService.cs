@@ -122,8 +122,6 @@ namespace BravoHDModernCPL.Services
         public List<ConnectedManagedDac> DetectConnectedDacs()
         {
             var results = new List<ConnectedManagedDac>();
-            if (AllManagedVidPids.Count == 0 && AllManagedServices.Count == 0)
-                return results;
 
             try
             {
@@ -142,10 +140,14 @@ namespace BravoHDModernCPL.Services
                             ? ("VID_" + vpMatch.Groups[1].Value.ToUpperInvariant() + "&PID_" + vpMatch.Groups[2].Value.ToUpperInvariant())
                             : string.Empty;
 
+                        bool hasManagedPacks = AllManagedVidPids.Count > 0 || AllManagedServices.Count > 0;
                         bool matchedByVidPid = !string.IsNullOrEmpty(vp) && AllManagedVidPids.Contains(vp);
                         bool matchedByService = !string.IsNullOrEmpty(svc) && AllManagedServices.Contains(svc);
+                        bool fallbackUsbAudio = !hasManagedPacks &&
+                                                devId.StartsWith("USB\\", StringComparison.OrdinalIgnoreCase) &&
+                                                !string.IsNullOrEmpty(vp);
 
-                        if (!matchedByVidPid && !matchedByService)
+                        if (!matchedByVidPid && !matchedByService && !fallbackUsbAudio)
                             continue;
 
                         var matchedPack = LoadedPacks.FirstOrDefault(p =>

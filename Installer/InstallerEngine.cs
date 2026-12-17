@@ -29,7 +29,7 @@ namespace UsbDacStudioSetup
     public static class InstallerEngine
     {
         public const string AppDisplayName = "USB DAC Studio";
-        public const string AppVersion = "1.0.0";
+        public const string AppVersion = "1.0.1";
         public const string UninstallRegPath = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\USBDACStudio";
         private const string PayloadResourceName = "UsbDacStudioSetup.payload.zip";
 

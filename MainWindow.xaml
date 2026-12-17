@@ -113,40 +113,31 @@
                     </RadioButton>
                 </StackPanel>
 
-                <!-- Bottom Compact Device Status & Theme Switch -->
-                <StackPanel Grid.Row="1" Margin="8,0,8,0">
-                    <Border Background="{DynamicResource CardBackgroundSecondaryBrush}"
-                            BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1"
-                            CornerRadius="6" Padding="10,8" Margin="0,0,0,8">
-                        <StackPanel>
+                <!-- Bottom Compact Device Status (Refresh integrated inside) -->
+                <Border Grid.Row="1" Margin="8,0,8,0"
+                        Background="{DynamicResource CardBackgroundSecondaryBrush}"
+                        BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1"
+                        CornerRadius="6" Padding="10,8">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Margin="0,0,6,0" VerticalAlignment="Center">
                             <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
                                 <Ellipse x:Name="NavStatusDot" Width="8" Height="8" Fill="{DynamicResource TextTertiaryBrush}" Margin="0,0,7,0" VerticalAlignment="Center"/>
                                 <TextBlock x:Name="NavStatusDevice" Text="未识别设备" FontSize="12" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
                             </StackPanel>
                             <TextBlock x:Name="NavStatusSub" Text="请接入 USB 解码器" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" TextTrimming="CharacterEllipsis"/>
                         </StackPanel>
-                    </Border>
-
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-                        <Button Grid.Column="0" Style="{StaticResource FluentButtonStyle}"
-                                Padding="8,6" Margin="0,0,6,0" Click="BtnThemeToggle_Click" ToolTip="切换深色 / 浅色主题">
-                            <StackPanel Orientation="Horizontal">
-                                <Path x:Name="PathThemeIcon" Data="M10,2 A6,6 0 1 0 13,11 A4.8,4.8 0 0 1 10,2 Z"
-                                      Stroke="{DynamicResource TextPrimaryBrush}" StrokeThickness="1.25" Width="14" Height="14" Margin="0,0,6,0" VerticalAlignment="Center"/>
-                                <TextBlock x:Name="TxtThemeLabel" Text="深色" FontSize="12" VerticalAlignment="Center"/>
-                            </StackPanel>
-                        </Button>
-                        <Button Grid.Column="1" Style="{StaticResource FluentButtonStyle}" Padding="9,6"
+                        <Button Grid.Column="1" Style="{StaticResource FluentButtonStyle}"
+                                Padding="6" MinWidth="0" MinHeight="0" VerticalAlignment="Center"
                                 Click="BtnRefreshAll_Click" ToolTip="重新扫描已接入的硬件设备">
                             <Path Data="M12,7 A5,5 0 1 1 10.5,3.5 M11,1.5 L11,4.5 L8,4.5"
-                                  Stroke="{DynamicResource TextPrimaryBrush}" StrokeThickness="1.25" Width="14" Height="14"/>
+                                  Stroke="{DynamicResource TextPrimaryBrush}" StrokeThickness="1.25" Width="13" Height="13"/>
                         </Button>
                     </Grid>
-                </StackPanel>
+                </Border>
             </Grid>
 
             <!-- Right Scrollable Content Surface -->
@@ -391,10 +382,11 @@
                                                 <ColumnDefinition Width="*"/>
                                                 <ColumnDefinition Width="Auto"/>
                                             </Grid.ColumnDefinitions>
-                                            <StackPanel Grid.Column="0">
+                                            <StackPanel Grid.Column="0" Margin="0,0,14,0">
                                                 <TextBlock Text="ASIO 参数" FontSize="14.5" FontWeight="SemiBold"/>
                                                 <TextBlock Text="设置首选位深与缓冲区大小，重新开始播放后生效"
-                                                           FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,2,0,0"/>
+                                                           FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}"
+                                                           TextWrapping="Wrap" Margin="0,2,0,0"/>
                                             </StackPanel>
                                             <Button Grid.Column="1" Style="{StaticResource FluentButtonStyle}" Content="恢复默认"
                                                     Click="BtnAsioReset_Click" VerticalAlignment="Center"/>
@@ -424,10 +416,11 @@
                                             <ColumnDefinition Width="*"/>
                                             <ColumnDefinition Width="Auto"/>
                                         </Grid.ColumnDefinitions>
-                                        <StackPanel>
+                                        <StackPanel Grid.Column="0" Margin="0,0,14,0">
                                             <TextBlock Text="驱动包目录" FontSize="14.5" FontWeight="SemiBold"/>
                                             <TextBlock Text="将其他品牌的 .inf 驱动文件夹放入 drivers 目录并运行 install.cmd 即可自动支持"
-                                                       FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,2,0,0"/>
+                                                       FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}"
+                                                       TextWrapping="Wrap" Margin="0,2,0,0"/>
                                         </StackPanel>
                                         <Button Grid.Column="1" Style="{StaticResource FluentButtonStyle}" Content="打开 drivers 目录"
                                                 Click="BtnOpenDriversFolder_Click" VerticalAlignment="Center"/>
